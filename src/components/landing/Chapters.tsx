@@ -155,6 +155,9 @@ export default function Chapters() {
                     <span className={styles.latin}>{chapter.latin}</span>
                   </span>
                   <span className={styles.body}>{chapter.body}</span>
+                  <span className={styles.track} aria-hidden="true">
+                    <span className={styles.fill} />
+                  </span>
                 </Link>
               </div>
             </Reveal>
@@ -162,13 +165,24 @@ export default function Chapters() {
         </nav>
 
         <aside className={styles.preview} aria-live="polite">
-          <div className={styles.schematic} key={current.schematic}>
-            <SchematicNode />
+          <div className={styles.viewport}>
+            <div className={styles.viewportBar}>
+              <span className={styles.viewportDot} aria-hidden="true" />
+              <span className={styles.viewportMeta}>
+                Viewport / Route / {current.index}
+              </span>
+              <span className={styles.viewportUrl}>{current.to}</span>
+            </div>
+            <div className={styles.schematic} key={current.schematic}>
+              <SchematicNode />
+            </div>
           </div>
           <div className={styles.previewMeta}>
-            <span className={styles.previewIndex}>{current.index}</span>
-            <span className={styles.previewTitle}>{current.title}</span>
-            <span className={styles.previewNote}>{current.body}</span>
+            <span className={styles.previewIndex}>
+              Chapter {current.index} — {current.latin}
+            </span>
+            <h3 className={styles.previewTitle}>{current.title}</h3>
+            <p className={styles.previewNote}>{current.body}</p>
           </div>
         </aside>
       </div>

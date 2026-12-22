@@ -1,9 +1,9 @@
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(20px);
   transition:
-    opacity 0.7s ease,
-    transform 0.7s ease;
+    opacity 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .isVisible {
@@ -14,7 +14,7 @@
 .rule {
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 0.9s ease;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .isVisible .rule {

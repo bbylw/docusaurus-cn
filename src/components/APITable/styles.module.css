@@ -4,8 +4,18 @@
   font-size: 0.9rem;
 }
 
+.apiTable thead th {
+  font-family: var(--font-grotesk);
+  font-weight: 700;
+  text-align: left;
+  background: var(--surface-alt);
+  border-top: 1.5px solid var(--rule-strong);
+  border-bottom: 1.5px solid var(--rule-strong);
+  padding: var(--ifm-table-cell-padding);
+}
+
 .apiTable tbody tr {
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--rule);
   transition: background 0.2s ease;
 }
 
@@ -16,7 +26,7 @@
 .apiTable tbody tr:focus,
 .apiTable tbody tr:hover {
   outline: none;
-  background: var(--paper-raised);
+  background: var(--surface-alt);
   cursor: pointer;
 }
 

@@ -4,7 +4,7 @@
   gap: 1.25rem;
   margin-top: 3rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--hairline);
+  border-top: 1.5px solid var(--rule);
 }
 
 .item {
@@ -12,17 +12,18 @@
   flex-direction: column;
   gap: 0.4rem;
   padding: 1rem 1.15rem;
-  border: 1px solid var(--hairline);
-  border-radius: var(--ifm-global-radius);
-  background: var(--paper-raised);
+  border: 1.5px solid var(--rule);
+  border-radius: 4px;
+  background: var(--panel);
   transition:
     border-color 0.2s ease,
-    transform 0.2s ease;
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .item:hover {
-  border-color: var(--hairline-strong);
-  transform: translateY(-2px);
+  border-color: var(--signal);
+  background: var(--signal-tint);
 }
 
 .itemPrev {
@@ -38,18 +39,19 @@
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink-faint);
+  color: var(--text-faint);
 }
 
 .title {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: 1.05rem;
   line-height: 1.4;
-  color: var(--ink);
+  color: var(--text);
 }
 
 .item:hover .title {
-  color: var(--accent);
+  color: var(--signal);
 }
 
 .placeholder {

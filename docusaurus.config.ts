@@ -5,12 +5,12 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import {themes as prismThemes} from 'prism-react-renderer';
 
-const siteUrl = process.env.SITE_URL ?? 'https://w404.nyc.mn';
-const baseUrl = process.env.BASE_URL ?? '/docusaurus-cn/';
+const siteUrl = process.env.SITE_URL ?? 'https://docusaurus.ndjp.net';
+const baseUrl = process.env.BASE_URL ?? '/';
 
 const config: Config = {
   title: 'Docusaurus',
-  tagline: '让文档，自有其形。',
+  tagline: '文档，作为一套可运行的数字工作台。',
   favicon: 'img/favicon.svg',
 
   url: siteUrl,
@@ -117,7 +117,7 @@ const config: Config = {
           'Docusaurus 官方简体中文文档：用 Markdown 与 React 构建快速、清晰、可长期维护的文档网站。',
       },
       {property: 'og:type', content: 'website'},
-      {name: 'theme-color', content: '#f3efe4'},
+      {name: 'theme-color', content: '#f1f2ee'},
     ],
     colorMode: {
       defaultMode: 'light',
@@ -174,8 +174,8 @@ const config: Config = {
       maxHeadingLevel: 4,
     },
     prism: {
-      theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
+      theme: prismThemes.nightOwl,
+      darkTheme: prismThemes.nightOwl,
       additionalLanguages: ['bash', 'diff', 'json', 'yaml', 'typescript', 'tsx', 'jsx'],
     },
     mermaid: {

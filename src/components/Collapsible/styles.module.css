@@ -1,8 +1,8 @@
 .collapsible {
   margin: 1.25rem 0;
-  border: 1px solid var(--hairline, rgba(32, 29, 24, 0.15));
-  border-radius: var(--ifm-global-radius, 6px);
-  background: var(--paper-raised, transparent);
+  border: 1.5px solid var(--rule);
+  border-radius: 4px;
+  background: var(--panel);
   overflow: hidden;
 }
 
@@ -13,9 +13,9 @@
   align-items: baseline;
   gap: 0.65rem;
   padding: 0.8rem 1.1rem;
-  font-family: var(--font-serif, var(--ifm-heading-font-family));
-  font-weight: 600;
-  color: var(--ink, var(--ifm-font-color-base));
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text);
   line-height: 1.6;
 }
 
@@ -28,8 +28,7 @@
   flex: none;
   width: 0.45rem;
   height: 0.45rem;
-  border-right: 1.5px solid var(--accent, var(--ifm-color-primary));
-  border-bottom: 1.5px solid var(--accent, var(--ifm-color-primary));
+  background: var(--signal);
   transform: rotate(-45deg);
   transition: transform 160ms ease;
   align-self: center;
@@ -40,12 +39,12 @@
 }
 
 .summary:hover {
-  color: var(--accent, var(--ifm-color-primary));
+  color: var(--signal);
 }
 
 .content {
   padding: 0.1rem 1.1rem 1rem;
-  border-top: 1px solid var(--hairline, rgba(32, 29, 24, 0.15));
+  border-top: 1px solid var(--rule);
 }
 
 .content > :first-child {

@@ -44,13 +44,15 @@ export default function Footer({copyright, links}: FooterProps): ReactNode {
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <div className={styles.brandCol}>
-          <span className={styles.brandLine}>
-            <span className={styles.brand}>Docusaurus</span>
-            <span className={styles.version}>v3.10.2</span>
-          </span>
+          <div className={styles.wordmarkRow}>
+            <span className={styles.signalBlock} aria-hidden />
+            <span className={styles.wordmark}>Docusaurus</span>
+            <span className={styles.indexLabel}>DOCS/OS</span>
+          </div>
           <p className={styles.tagline}>
             基于 React 的静态文档站点生成器，把 Markdown 与 MDX 工程化。
           </p>
+          <span className={styles.version}>v3.10.2</span>
         </div>
 
         <nav className={styles.cols} aria-label="页脚导航">
