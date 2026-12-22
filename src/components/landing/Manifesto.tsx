@@ -1,6 +1,14 @@
 import Reveal from './Reveal';
-import SectionHeading from './SectionHeading';
 import styles from './Manifesto.module.css';
+
+const lines = [
+  '好的文档站点应当长期可读，',
+  '也易于演进。',
+  'Docusaurus 把写作、结构与界面',
+  '拆成各自独立的层次：',
+  '内容写在 Markdown 里，组织交给侧边栏，',
+  '外观交给可替换的 React 组件。',
+];
 
 const principles = [
   {
@@ -28,29 +36,27 @@ const principles = [
 export default function Manifesto() {
   return (
     <section className={styles.section}>
-      <div className={styles.grid}>
-        <Reveal>
-          <SectionHeading
-            kicker="Manifesto"
-            title="文档应当长期可读，也易于演进。"
-            description="Docusaurus 把写作、结构与界面拆分为各自独立的层次：内容写在 Markdown 里，组织交给侧边栏，外观交给可定制的 React 组件。"
-          />
-        </Reveal>
-
-        <ol className={styles.list}>
-          {principles.map((item, i) => (
-            <Reveal key={item.index} delay={i * 90}>
-              <li className={styles.item}>
-                <span className={styles.index}>{item.index}</span>
-                <div className={styles.itemBody}>
-                  <h3 className={styles.itemTitle}>{item.title}</h3>
-                  <p className={styles.itemText}>{item.body}</p>
-                </div>
-              </li>
-            </Reveal>
-          ))}
-        </ol>
+      <div className={styles.statement}>
+        {lines.map((line, index) => (
+          <Reveal key={index} delay={index * 100}>
+            <p className={styles.line}>{line}</p>
+          </Reveal>
+        ))}
       </div>
+
+      <ol className={styles.list}>
+        {principles.map((item, index) => (
+          <Reveal key={item.index} delay={index * 80}>
+            <li className={styles.item}>
+              <span className={styles.index}>{item.index}</span>
+              <div className={styles.itemBody}>
+                <h3 className={styles.itemTitle}>{item.title}</h3>
+                <p className={styles.itemText}>{item.body}</p>
+              </div>
+            </li>
+          </Reveal>
+        ))}
+      </ol>
     </section>
   );
 }

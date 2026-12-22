@@ -4,15 +4,27 @@
   padding: 4.5rem var(--ifm-spacing-horizontal);
 }
 
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+/* ---- chapter rows ---- */
+
 .list {
   border-top: 1px solid var(--hairline);
 }
 
+.rowWrap {
+  outline: none;
+}
+
 .row {
   display: grid;
-  grid-template-columns: 4rem 1fr 1.4fr auto;
-  align-items: center;
-  gap: 1.5rem;
+  grid-template-columns: 5rem 1fr;
+  gap: 0.5rem 1.5rem;
   padding: 1.75rem 0.5rem;
   border-bottom: 1px solid var(--hairline);
   color: var(--ink);
@@ -21,15 +33,17 @@
     padding-left 0.2s ease;
 }
 
-.row:hover {
+.row:hover,
+.rowActive {
   background: var(--paper-raised);
   padding-left: 1rem;
 }
 
 .index {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 2.75rem;
+  line-height: 1;
   color: var(--accent);
 }
 
@@ -42,7 +56,7 @@
 .title {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   line-height: 1.2;
 }
 
@@ -54,31 +68,225 @@
 }
 
 .body {
+  grid-column: 2;
   font-size: 0.93rem;
   line-height: 1.75;
   color: var(--ink-soft);
 }
 
-.more {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  color: var(--ink-soft);
-  white-space: nowrap;
+/* ---- preview panel ---- */
+
+.preview {
+  position: sticky;
+  top: 2rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--ifm-global-radius);
+  background: var(--paper-raised);
+  padding: 1.5rem;
 }
 
-.row:hover .more {
+.schematic {
+  min-height: 15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  animation: sch-in 0.45s ease both;
+}
+
+.previewMeta {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.previewIndex {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
   color: var(--accent);
 }
 
-@media (max-width: 900px) {
-  .row {
-    grid-template-columns: 3rem 1fr;
-    gap: 0.75rem 1rem;
+.previewTitle {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.previewNote {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+/* ---- abstract schematics ---- */
+
+.schHero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+
+.schTitle {
+  display: block;
+  height: 1.1rem;
+  width: 55%;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+.schLine {
+  display: block;
+  height: 0.5rem;
+  width: 90%;
+  border-radius: 2px;
+  background: var(--hairline-strong);
+  margin-top: 0.75rem;
+}
+
+.schLineShort {
+  display: block;
+  height: 0.5rem;
+  width: 65%;
+  border-radius: 2px;
+  background: var(--hairline-strong);
+  margin-top: 0.75rem;
+}
+
+.schButtons {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.schBtn {
+  display: block;
+  height: 2rem;
+  width: 5.5rem;
+  border-radius: 4px;
+  background: var(--ink);
+}
+
+.schBtnOutline {
+  display: block;
+  height: 2rem;
+  width: 5.5rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 4px;
+}
+
+.schDoc {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr) 5rem;
+  gap: 1rem;
+  height: 100%;
+}
+
+.schSide,
+.schToc {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.schSide i,
+.schToc i {
+  display: block;
+  height: 0.5rem;
+  border-radius: 2px;
+  background: var(--hairline-strong);
+}
+
+.schSide i:nth-child(2) { width: 85%; }
+.schSide i:nth-child(3) { width: 70%; }
+.schToc i:nth-child(2) { width: 90%; }
+.schToc i:nth-child(3) { width: 75%; }
+
+.schBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.schStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.schLayer {
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.schLayerLabel {
+  display: block;
+  height: 0.55rem;
+  width: 40%;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.schTable {
+  display: flex;
+  flex-direction: column;
+}
+
+.schHead,
+.schRow {
+  display: grid;
+  grid-template-columns: 35% 55%;
+  gap: 1rem;
+  padding: 0.6rem 0;
+}
+
+.schHead {
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+.schRow {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.schHead i,
+.schRow i {
+  display: block;
+  height: 0.5rem;
+  border-radius: 2px;
+  background: var(--hairline-strong);
+}
+
+@keyframes sch-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
 
-  .body,
-  .more {
-    grid-column: 2;
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 996px) {
+  .stage {
+    grid-template-columns: 1fr;
+  }
+
+  .preview {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .schematic {
+    animation: none;
   }
 }

@@ -6,21 +6,47 @@
 }
 
 .kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--accent);
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.75rem;
+}
+
+.kickerRule {
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  background: var(--accent);
 }
 
 .title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0 auto 2.25rem;
+  max-width: 680px;
+}
+
+.titleCn {
   font-family: var(--font-serif);
   font-weight: 600;
   font-size: clamp(1.9rem, 3.6vw, 2.75rem);
   line-height: 1.25;
-  margin: 0 auto 2.25rem;
-  max-width: 640px;
+  color: var(--ink);
+}
+
+.titleLatin {
+  font-family: var(--font-latin-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  color: var(--ink-faint);
 }
 
 .actions {
@@ -64,4 +90,14 @@
 .secondary:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+.colophon {
+  margin: 3rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
 }

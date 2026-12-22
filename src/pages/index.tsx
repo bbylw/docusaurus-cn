@@ -3,8 +3,8 @@ import Layout from '@theme/Layout';
 import Hero from '@site/src/components/landing/Hero';
 import Manifesto from '@site/src/components/landing/Manifesto';
 import Features from '@site/src/components/landing/Features';
+import Anatomy from '@site/src/components/landing/Anatomy';
 import Chapters from '@site/src/components/landing/Chapters';
-import CodeSample from '@site/src/components/landing/CodeSample';
 import ClosingCta from '@site/src/components/landing/ClosingCta';
 import styles from './index.module.css';
 
@@ -19,8 +19,8 @@ export default function Home(): ReactNode {
         <div className={styles.band}>
           <Features />
         </div>
+        <Anatomy />
         <Chapters />
-        <CodeSample />
         <ClosingCta />
       </main>
     </Layout>

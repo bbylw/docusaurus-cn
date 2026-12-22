@@ -11,9 +11,24 @@
   transform: none;
 }
 
+.rule {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.9s ease;
+}
+
+.isVisible .rule {
+  transform: scaleX(1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .rule {
     transform: none;
     transition: none;
   }
