@@ -9,7 +9,7 @@ const chapters = [
     title: '开始上手',
     latin: 'Introduction',
     body: '安装初始化，创建第一个站点与第一篇文档。',
-    to: '/docs/',
+    to: '/docs',
   },
   {
     index: '02',

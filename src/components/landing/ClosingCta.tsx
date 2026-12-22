@@ -9,7 +9,7 @@ export default function ClosingCta() {
         <p className={styles.kicker}>Get Started</p>
         <h2 className={styles.title}>把文档写成可以生长的站点。</h2>
         <div className={styles.actions}>
-          <Link className={styles.primary} to="/docs/">
+          <Link className={styles.primary} to="/docs">
             开始上手
           </Link>
           <Link

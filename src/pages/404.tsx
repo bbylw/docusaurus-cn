@@ -18,7 +18,7 @@ export default function NotFound(): ReactNode {
           <Link className={styles.primary} to="/">
             返回首页
           </Link>
-          <Link className={styles.secondary} to="/docs/">
+          <Link className={styles.secondary} to="/docs">
             进入文档
           </Link>
 

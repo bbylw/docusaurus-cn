@@ -27,7 +27,7 @@ export default function Hero() {
       </p>
 
       <div className={styles.actions}>
-        <Link className={styles.primary} to="/docs/">
+        <Link className={styles.primary} to="/docs">
           开始上手
         </Link>
         <Link className={styles.secondary} to="/docs/creating-pages">

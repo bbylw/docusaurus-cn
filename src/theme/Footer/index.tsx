@@ -24,7 +24,7 @@ const fallbackGroups: FooterLinkGroup[] = [
   {
     title: '文档',
     items: [
-      {label: '开始上手', to: '/docs/'},
+      {label: '开始上手', to: '/docs'},
       {label: '指南', to: '/docs/creating-pages'},
       {label: '进阶', to: '/docs/advanced'},
       {label: 'API', to: '/docs/api/docusaurus-config'},
