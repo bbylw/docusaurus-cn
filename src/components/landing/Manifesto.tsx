@@ -41,7 +41,7 @@ const principles = [
 
 export default function Manifesto() {
   return (
-    <section className={styles.section}>
+    <section id="system" className={styles.section}>
       <SectionHeading
         kicker="Manifesto"
         title="文档即一套可运行的系统"

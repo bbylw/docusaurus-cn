@@ -86,18 +86,19 @@
 .stage {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 15rem;
-  gap: 2.5rem;
-  padding: clamp(2.75rem, 6vw, 4.5rem) 0 2.75rem;
+  grid-template-columns: minmax(0, 1fr) 16rem;
+  gap: 2rem;
+  padding: clamp(2.5rem, 5.5vw, 4.25rem) 0 2.5rem;
 }
 
 .ghost {
   position: absolute;
-  right: -1rem;
-  bottom: 0.5rem;
+  right: 0;
+  bottom: 0.35rem;
+  z-index: 0;
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(5rem, 15vw, 11rem);
+  font-size: clamp(4.8rem, 13.5vw, 10.5rem);
   line-height: 0.85;
   letter-spacing: -0.05em;
   white-space: nowrap;
@@ -109,6 +110,7 @@
 
 .head {
   position: relative;
+  z-index: 1;
   min-width: 0;
 }
 
@@ -170,7 +172,8 @@
   transition:
     background 0.18s ease,
     color 0.18s ease,
-    border-color 0.18s ease;
+    border-color 0.18s ease,
+    transform 0.18s ease;
 }
 
 .primary {
@@ -183,6 +186,13 @@
   background: var(--signal-soft);
   border-color: var(--signal-soft);
   color: var(--signal-contrast);
+  transform: translateY(-1px);
+}
+
+.primary:active,
+.secondary:active,
+.github:active {
+  transform: translateY(0);
 }
 
 .secondary {
@@ -194,6 +204,8 @@
 .secondary:hover {
   border-color: var(--signal);
   color: var(--signal);
+  background: var(--signal-tint);
+  transform: translateY(-1px);
 }
 
 .github {
@@ -209,35 +221,77 @@
 
 .github:hover {
   color: var(--signal);
+  transform: translateY(-1px);
 }
 
-/* ---- side meta ---- */
+/* ---- side meta board ---- */
 
 .meta {
+  position: relative;
+  z-index: 2;
   align-self: end;
+  min-width: 0;
+  padding: 0.45rem 0.95rem 0.5rem;
+  border: 1.5px solid var(--rule-strong);
+  border-left: 3px solid var(--signal);
+  background: var(--bg);
+  box-shadow: 7px 7px 0 var(--surface-alt);
+}
+
+.metaHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.42rem;
+  margin-bottom: 0.15rem;
+  border-bottom: 1px solid var(--rule-strong);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.metaTitle {
+  color: var(--text-muted);
+}
+
+.metaStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--signal);
+}
+
+.metaDot {
+  width: 0.38rem;
+  height: 0.38rem;
+  background: var(--signal);
+  border-radius: 1px;
 }
 
 .metaList {
   margin: 0;
-  border-left: 1px solid var(--rule);
-  padding-left: 1.25rem;
 }
 
 .metaRow {
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 0.6rem 0;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.45rem 0;
   border-bottom: 1px solid var(--rule);
 }
 
 .metaRow:last-child {
   border-bottom: none;
+  padding-bottom: 0.15rem;
 }
 
 .metaRow dt {
+  flex: none;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.64rem;
   letter-spacing: 0.12em;
   color: var(--text-faint);
 }
@@ -245,9 +299,10 @@
 .metaRow dd {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   color: var(--text);
   text-align: right;
+  white-space: nowrap;
 }
 
 /* ---- full-width ticker ---- */
@@ -261,7 +316,8 @@
 .tickerTrack {
   display: flex;
   width: max-content;
-  animation: ticker-scroll 28s linear infinite;
+  animation: ticker-scroll 28s linear 5.5s infinite;
+  will-change: transform;
 }
 
 .tickerGroup {
@@ -288,10 +344,10 @@
 
 @keyframes ticker-scroll {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -300,21 +356,42 @@
 @media (max-width: 996px) {
   .stage {
     grid-template-columns: 1fr;
-    gap: 1.75rem;
+    gap: 1.6rem;
   }
 
   .ghost {
-    right: -0.5rem;
-    opacity: 0.35;
+    right: 0;
+    bottom: 0.3rem;
+    opacity: 0.32;
   }
 
   .meta {
     align-self: start;
+    width: 100%;
+    box-shadow: 5px 5px 0 var(--surface-alt);
+  }
+}
+
+@media (max-width: 480px) {
+  .meta {
+    padding: 0.4rem 0.75rem 0.45rem;
+    box-shadow: 4px 4px 0 var(--surface-alt);
   }
 
-  .metaList {
-    border-left: none;
-    padding-left: 0;
+  .metaHead {
+    font-size: 0.54rem;
+  }
+
+  .metaRow {
+    padding: 0.42rem 0;
+  }
+
+  .metaRow dt {
+    font-size: 0.6rem;
+  }
+
+  .metaRow dd {
+    font-size: 0.74rem;
   }
 }
 
@@ -327,5 +404,11 @@
   .secondary,
   .github {
     transition: none;
+  }
+
+  .primary:hover,
+  .secondary:hover,
+  .github:hover {
+    transform: none;
   }
 }

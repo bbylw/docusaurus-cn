@@ -10,3 +10,14 @@
   border-top: 1.5px solid var(--rule-strong);
   border-bottom: 1.5px solid var(--rule-strong);
 }
+
+
+.page section[id],
+.page > div[id] {
+  scroll-margin-top: calc(var(--ifm-navbar-height, 3.75rem) + 1.25rem);
+}
+
+:where(.page) :focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}

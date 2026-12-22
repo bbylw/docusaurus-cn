@@ -2,7 +2,7 @@
   position: relative;
   overflow: hidden;
   background: #2148ff;
-  padding: 5.5rem var(--ifm-spacing-horizontal) 6rem;
+  padding: 4.75rem var(--ifm-spacing-horizontal) 5.25rem;
 }
 
 .section::before {
@@ -38,11 +38,11 @@
 
 .ghost {
   position: absolute;
-  right: -1rem;
-  bottom: -2.75rem;
+  right: 0;
+  bottom: -0.22em;
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(6rem, 16vw, 13rem);
+  font-size: clamp(4.25rem, 14vw, 11.5rem);
   line-height: 1;
   letter-spacing: -0.05em;
   white-space: nowrap;
@@ -75,7 +75,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  margin: 0 0 2.25rem;
+  margin: 0 0 2rem;
   max-width: 820px;
 }
 
@@ -114,7 +114,8 @@
   transition:
     background 0.18s ease,
     color 0.18s ease,
-    border-color 0.18s ease;
+    border-color 0.18s ease,
+    transform 0.18s ease;
 }
 
 .primary {
@@ -127,6 +128,7 @@
   background: rgba(255, 255, 255, 0.9);
   border-color: rgba(255, 255, 255, 0.9);
   color: #1a3ad6;
+  transform: translateY(-1px);
 }
 
 .secondary {
@@ -139,11 +141,17 @@
   border-color: #ffffff;
   background: rgba(255, 255, 255, 0.1);
   color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.primary:active,
+.secondary:active {
+  transform: translateY(0);
 }
 
 .colophon {
-  margin: 3rem 0 0;
-  padding-top: 1.5rem;
+  margin: 2.35rem 0 0;
+  padding-top: 1.25rem;
   border-top: 1px solid rgba(255, 255, 255, 0.25);
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -151,13 +159,35 @@
   color: rgba(255, 255, 255, 0.75);
 }
 
+/* On the blue field, a white ring keeps the focus indicator visible. */
+.section :focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
 @media (max-width: 640px) {
   .section {
-    padding: 4rem var(--ifm-spacing-horizontal) 4.5rem;
+    padding: 3.5rem var(--ifm-spacing-horizontal) 4rem;
   }
 
   .ghost {
-    bottom: -1.5rem;
-    right: -0.5rem;
+    bottom: -0.22em;
+    right: 0;
+  }
+
+  .colophon {
+    margin-top: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary,
+  .secondary {
+    transition: none;
+  }
+
+  .primary:hover,
+  .secondary:hover {
+    transform: none;
   }
 }

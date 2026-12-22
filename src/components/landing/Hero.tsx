@@ -77,7 +77,14 @@ export default function Hero() {
             </div>
           </div>
 
-          <aside className={styles.meta}>
+          <aside className={styles.meta} aria-label="版本信息">
+            <div className={styles.metaHead}>
+              <span className={styles.metaTitle}>SYSTEM SPEC</span>
+              <span className={styles.metaStatus}>
+                <span className={styles.metaDot} aria-hidden="true" />
+                RELEASE
+              </span>
+            </div>
             <dl className={styles.metaList}>
               {metaRows.map((row) => (
                 <div key={row.key} className={styles.metaRow}>

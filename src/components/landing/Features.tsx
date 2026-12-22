@@ -13,6 +13,7 @@ interface Feature {
   tags: string[];
   size: TileSize;
   signal?: boolean;
+  graphic?: 'docs';
 }
 
 const features: Feature[] = [
@@ -24,6 +25,7 @@ const features: Feature[] = [
     tags: ['版本化', '侧边栏', '分页', '目录'],
     size: 'lg',
     signal: true,
+    graphic: 'docs',
   },
   {
     index: '02',
@@ -112,6 +114,46 @@ export default function Features() {
                 <h3 className={styles.title}>{feature.title}</h3>
                 <span className={styles.latin}>{feature.latin}</span>
                 <p className={styles.body}>{feature.body}</p>
+                {feature.graphic === 'docs' && (
+                  <div className={styles.graphic} aria-hidden="true">
+                    <svg
+                      viewBox="0 0 340 172"
+                      role="presentation"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <g>
+                        <rect className={styles.sheet} x="24" y="16" width="120" height="36" rx="2" />
+                        <text className={styles.sheetLabel} x="36" y="38">v3.10</text>
+                        <line className={styles.docLine} x1="36" y1="45" x2="130" y2="45" />
+
+                        <rect className={styles.sheet} x="24" y="68" width="120" height="36" rx="2" />
+                        <text className={styles.sheetLabel} x="36" y="90">v3.9</text>
+                        <line className={styles.docLine} x1="36" y1="97" x2="130" y2="97" />
+
+                        <rect className={styles.sheet} x="24" y="120" width="120" height="36" rx="2" />
+                        <text className={styles.sheetLabel} x="36" y="142">v2.x</text>
+                        <line className={styles.docLine} x1="36" y1="149" x2="130" y2="149" />
+                      </g>
+                      <g className={styles.branch}>
+                        <path d="M176 34 V138" />
+                        <path d="M144 34 H176" />
+                        <path d="M144 86 H176" />
+                        <path d="M144 138 H176" />
+                        <path d="M176 34 H224" />
+                        <path d="M176 86 H224" />
+                        <path d="M176 138 H224" />
+                        <path d="M224 34 H240" />
+                        <path d="M224 86 H256" />
+                        <path d="M224 138 H240" />
+                        <path d="M256 86 H316" />
+                        <path d="M240 34 H316" />
+                        <path d="M240 138 H316" />
+                      </g>
+                      <circle className={styles.dot} cx="224" cy="34" r="3" />
+                      <circle className={styles.dotAccent} cx="224" cy="86" r="3.5" />
+                      <circle className={styles.dot} cx="224" cy="138" r="3" />
+                    </svg>
+                  </div>
+                )}
               </div>
               <ul className={styles.tags}>
                 {feature.tags.map((tag) => (

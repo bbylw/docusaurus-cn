@@ -4,7 +4,7 @@ import styles from './ClosingCta.module.css';
 
 export default function ClosingCta() {
   return (
-    <section className={styles.section}>
+    <section id="closing" className={styles.section}>
       <span className={styles.ghost} aria-hidden="true">
         DOCS / OS
       </span>

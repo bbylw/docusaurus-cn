@@ -140,12 +140,24 @@ const moduleClass: Record<RegionId, string> = {
 export default function Compiler() {
   const [stageIndex, setStageIndex] = useState(0);
   const [running, setRunning] = useState(false);
+  const [builtThrough, setBuiltThrough] = useState(-1);
   const [hoverRegion, setHoverRegion] = useState<RegionId | null>(null);
   const [elapsed, setElapsed] = useState('0.00s');
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const timers = useRef<number[]>([]);
 
   const stage = stages[stageIndex];
+  const isIdle = builtThrough < 0;
+  const isLive = builtThrough === 2;
+  const builtModules =
+    builtThrough >= 0 ? stages[builtThrough].modules : [];
+  const statusText = running
+    ? 'BUILD / RUNNING'
+    : isLive
+      ? 'BUILD / LIVE'
+      : builtThrough >= 0
+        ? 'BUILD / STAGED'
+        : 'STAGE / READY';
 
   const clearTimers = () => {
     timers.current.forEach((timer) => window.clearTimeout(timer));
@@ -164,21 +176,29 @@ export default function Compiler() {
   }, [running]);
 
   const selectStage = (index: number) => {
+    const wasRunning = running;
     clearTimers();
     setRunning(false);
     setStageIndex(index);
+    setBuiltThrough((current) => {
+      if (current >= 0) return Math.max(current, index);
+      return wasRunning ? index : current;
+    });
+    if (builtThrough < 0 && !wasRunning) setElapsed('0.00s');
   };
 
   const runBuild = () => {
     clearTimers();
     setRunning(true);
     setStageIndex(0);
+    setBuiltThrough(-1);
     setElapsed('0.00s');
     const delays = [700, 1700, 2700];
     delays.forEach((delay, index) => {
       timers.current.push(
         window.setTimeout(() => {
           setStageIndex(index);
+          setBuiltThrough(index);
           if (index === delays.length - 1) {
             setRunning(false);
             setElapsed('0.42s');
@@ -216,7 +236,7 @@ export default function Compiler() {
   const regionActive = (region: RegionId) => hoverRegion === region;
 
   return (
-    <section className={styles.section}>
+    <section id="compiler" className={styles.section}>
       <SectionHeading
         kicker="Compiler"
         title="文档编译台"
@@ -224,7 +244,9 @@ export default function Compiler() {
       />
 
       <Reveal>
-        <div className={styles.workbench}>
+        <div
+          className={styles.workbench}
+          data-state={isIdle ? 'queued' : running ? 'running' : isLive ? 'live' : 'staged'}>
           {/* top devtool bar */}
           <div className={styles.bar}>
             <div className={styles.barLeft}>
@@ -234,16 +256,10 @@ export default function Compiler() {
             <div className={styles.barRight}>
               <span
                 className={styles.statusLight}
-                data-on={running || stageIndex === stages.length - 1}
+                data-on={running || isLive}
                 aria-hidden="true"
               />
-              <span className={styles.statusText}>
-                {running
-                  ? 'BUILD / RUNNING'
-                  : stageIndex === stages.length - 1
-                    ? 'BUILD / LIVE'
-                    : 'STAGE / READY'}
-              </span>
+              <span className={styles.statusText}>{statusText}</span>
               <span className={styles.elapsed}>{elapsed}</span>
             </div>
           </div>
@@ -351,20 +367,43 @@ export default function Compiler() {
             <div className={styles.panel}>
               <div className={styles.panelHeader}>
                 <span className={styles.file}>preview / page</span>
-                <span className={styles.panelTag}>{stage.label}</span>
+                <span className={styles.panelTag}>
+                  {isIdle ? 'QUEUED' : stage.label}
+                </span>
               </div>
+              {isIdle && (
+                <div className={styles.queueHint} role="note">
+                  <span className={styles.queueChip}>
+                    {running ? 'COMPILING' : 'RUN BUILD'}
+                  </span>
+                  <span className={styles.queueText}>
+                    {running
+                      ? `${stageIndex + 1} / ${stages.length} STAGES`
+                      : '6 MODULES QUEUED'}
+                  </span>
+                </div>
+              )}
               <div className={styles.page}>
-                {moduleOrder.map((moduleId) =>
-                  stage.modules.includes(moduleId) ? (
+                {moduleOrder.map((moduleId) => {
+                  const isLit = builtModules.includes(moduleId);
+                  const isQueued = !isLit;
+                  const isCurrent = isLit && stage.modules.includes(moduleId);
+                  return (
                     <div
                       key={moduleId}
                       className={clsx(
                         styles.module,
                         moduleClass[moduleId],
+                        isQueued && styles.moduleQueued,
+                        isLit && styles.moduleLit,
+                        isCurrent && styles.moduleCurrent,
                         regionActive(moduleId) && styles.moduleActive,
                       )}
                       tabIndex={0}
                       data-region={moduleId}
+                      data-module-state={
+                        isQueued ? 'queued' : isCurrent ? 'current' : 'built'
+                      }
                       {...regionHandlers(moduleId)}>
                       <span className={styles.moduleLabel}>
                         {regionLabel[moduleId]}
@@ -407,8 +446,8 @@ export default function Compiler() {
                         </div>
                       )}
                     </div>
-                  ) : null,
-                )}
+                  );
+                })}
               </div>
             </div>
           </div>

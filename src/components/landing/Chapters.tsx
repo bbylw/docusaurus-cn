@@ -54,13 +54,27 @@ const chapters: Chapter[] = [
 function HeroSchematic(): ReactNode {
   return (
     <div className={styles.schHero}>
-      <span className={styles.schTitle} />
-      <span className={styles.schLine} />
-      <span className={styles.schLineShort} />
-      <span className={styles.schButtons}>
-        <i className={styles.schBtn} />
-        <i className={styles.schBtnOutline} />
-      </span>
+      <div className={styles.schChips}>
+        <span className={styles.schChip}>INSTALL</span>
+        <span className={styles.schChipTint}>INIT</span>
+        <span className={styles.schChip}>DOC</span>
+      </div>
+      <div className={styles.schTerm}>
+        <span className={styles.schTermLine}>
+          <i className={styles.schPrompt}>$</i>
+          <i className={styles.schCmd} />
+        </span>
+        <span className={styles.schTermLine}>
+          <i className={styles.schCmdShort} />
+        </span>
+        <span className={styles.schTermLine}>
+          <i className={styles.schCmdShortest} />
+        </span>
+      </div>
+      <div className={styles.schActions}>
+        <span className={styles.schPrimary}>INIT SITE</span>
+        <span className={styles.schGhost}>OPEN DOC</span>
+      </div>
     </div>
   );
 }
@@ -68,21 +82,33 @@ function HeroSchematic(): ReactNode {
 function DocSchematic(): ReactNode {
   return (
     <div className={styles.schDoc}>
-      <aside className={styles.schSide}>
-        <i />
-        <i />
-        <i />
-      </aside>
-      <div className={styles.schBody}>
-        <span className={styles.schTitle} />
-        <span className={styles.schLine} />
-        <span className={styles.schLine} />
+      <div className={styles.schStrip}>
+        <span className={styles.schSearch}>
+          <i className={styles.schSearchDot} />
+          SEARCH
+        </span>
+        <span className={styles.schVersion}>VERSION</span>
       </div>
-      <aside className={styles.schToc}>
-        <i />
-        <i />
-        <i />
-      </aside>
+      <div className={styles.schDocGrid}>
+        <aside className={styles.schSide}>
+          <span className={styles.schTag}>SIDEBAR</span>
+          <i />
+          <i />
+          <i />
+        </aside>
+        <div className={styles.schBody}>
+          <span className={styles.schTagSignal}>CONTENT</span>
+          <span className={styles.schTitle} />
+          <span className={styles.schLine} />
+          <span className={styles.schLine} />
+        </div>
+        <aside className={styles.schToc}>
+          <span className={styles.schTag}>TOC</span>
+          <i />
+          <i />
+          <i />
+        </aside>
+      </div>
     </div>
   );
 }
@@ -90,12 +116,29 @@ function DocSchematic(): ReactNode {
 function StackSchematic(): ReactNode {
   return (
     <div className={styles.schStack}>
-      {[0, 1, 2].map((layer) => (
-        <div className={styles.schLayer} key={layer}>
-          <i className={styles.schLayerLabel} />
-          <i className={styles.schLine} />
-        </div>
-      ))}
+      <div className={styles.schLayer}>
+        <span className={styles.schTag}>PLUGIN</span>
+        <span className={styles.schPlugRow}>
+          <i className={styles.schPlug} />
+          <i className={styles.schPlug} />
+          <i className={styles.schPlug} />
+        </span>
+      </div>
+      <div className={styles.schLayerTint}>
+        <span className={styles.schTag}>ROUTE</span>
+        <span className={styles.schRouteRow}>
+          <i />
+          <i />
+          <i />
+        </span>
+      </div>
+      <div className={styles.schLayer}>
+        <span className={styles.schTag}>RENDER</span>
+        <span className={styles.schRenderRow}>
+          <i className={styles.schRender}>SSG</i>
+          <i className={styles.schRender}>CSR</i>
+        </span>
+      </div>
     </div>
   );
 }
@@ -104,15 +147,24 @@ function TableSchematic(): ReactNode {
   return (
     <div className={styles.schTable}>
       <div className={styles.schHead}>
-        <i />
-        <i />
+        <span className={styles.schTagSignal}>CONFIG</span>
+        <span className={styles.schTagSignal}>TYPE</span>
       </div>
-      {[0, 1, 2, 3].map((row) => (
-        <div className={styles.schRow} key={row}>
-          <i />
-          <i />
-        </div>
-      ))}
+      <div className={styles.schRow}>
+        <i className={styles.schKey} />
+        <i className={styles.schType}>string</i>
+      </div>
+      <div className={styles.schRow}>
+        <i className={styles.schKey} />
+        <i className={styles.schType}>string</i>
+      </div>
+      <div className={styles.schRow}>
+        <i className={styles.schKey} />
+        <i className={styles.schType}>array</i>
+      </div>
+      <div className={styles.schFoot}>
+        <span className={styles.schChip}>PLUGIN LIFECYCLE</span>
+      </div>
     </div>
   );
 }
@@ -183,6 +235,9 @@ export default function Chapters() {
             </span>
             <h3 className={styles.previewTitle}>{current.title}</h3>
             <p className={styles.previewNote}>{current.body}</p>
+            <Link className={styles.chapterCta} to={current.to}>
+              阅读本章
+            </Link>
           </div>
         </aside>
       </div>
