@@ -3,14 +3,31 @@ import type * as Preset from '@docusaurus/preset-classic';
 import npm2yarn from '@docusaurus/remark-plugin-npm2yarn';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
-import {themes as prismThemes} from 'prism-react-renderer';
+import type {PrismTheme} from 'prism-react-renderer';
 
 const siteUrl = process.env.SITE_URL ?? 'https://docusaurus.ndjp.net';
 const baseUrl = process.env.BASE_URL ?? '/';
 
+const lumenPrism: PrismTheme = {
+  plain: {
+    color: '#F4EFE7',
+    backgroundColor: 'transparent',
+  },
+  styles: [
+    {types: ['comment', 'prolog', 'doctype', 'cdata'], style: {color: '#817E96', fontStyle: 'italic'}},
+    {types: ['punctuation'], style: {color: '#A8A5B8'}},
+    {types: ['property', 'tag', 'constant', 'symbol', 'deleted'], style: {color: '#FF8A5E'}},
+    {types: ['boolean', 'number'], style: {color: '#FFD0A6'}},
+    {types: ['selector', 'attr-name', 'string', 'char', 'builtin', 'inserted'], style: {color: '#FFB07C'}},
+    {types: ['operator', 'entity', 'url', 'variable', 'keyword'], style: {color: '#B8A9FF'}},
+    {types: ['atrule', 'attr-value', 'function', 'class-name'], style: {color: '#FFC4A3'}},
+    {types: ['regex', 'important'], style: {color: '#9B8CFF'}},
+  ],
+};
+
 const config: Config = {
   title: 'Docusaurus',
-  tagline: '文档，作为一套可运行的数字工作台。',
+  tagline: '把文档，写成杰作。',
   favicon: 'img/favicon.svg',
 
   url: siteUrl,
@@ -117,10 +134,10 @@ const config: Config = {
           'Docusaurus 官方简体中文文档：用 Markdown 与 React 构建快速、清晰、可长期维护的文档网站。',
       },
       {property: 'og:type', content: 'website'},
-      {name: 'theme-color', content: '#f1f2ee'},
+      {name: 'theme-color', content: '#060712'},
     ],
     colorMode: {
-      defaultMode: 'light',
+      defaultMode: 'dark',
       disableSwitch: false,
       respectPrefersColorScheme: false,
     },
@@ -174,8 +191,8 @@ const config: Config = {
       maxHeadingLevel: 4,
     },
     prism: {
-      theme: prismThemes.nightOwl,
-      darkTheme: prismThemes.nightOwl,
+      theme: lumenPrism,
+      darkTheme: lumenPrism,
       additionalLanguages: ['bash', 'diff', 'json', 'yaml', 'typescript', 'tsx', 'jsx'],
     },
     mermaid: {
@@ -188,11 +205,21 @@ const config: Config = {
       style: 'dark',
       links: [
         {
-          title: '文档',
+          title: '探索',
           items: [
             {label: '开始上手', to: '/docs'},
-            {label: '指南', to: '/docs/creating-pages'},
-            {label: 'API', to: '/docs/api/docusaurus-config'},
+            {label: '创建页面', to: '/docs/creating-pages'},
+            {label: '进阶教程', to: '/docs/advanced'},
+            {label: 'API 配置', to: '/docs/api/docusaurus-config'},
+          ],
+        },
+        {
+          title: '深入',
+          items: [
+            {label: 'Markdown 特性', to: '/docs/markdown-features'},
+            {label: '国际化', to: '/docs/i18n/introduction'},
+            {label: '插件', to: '/docs/advanced/plugins'},
+            {label: '部署', to: '/docs/deployment'},
           ],
         },
         {
@@ -200,10 +227,19 @@ const config: Config = {
           items: [
             {label: 'GitHub', href: 'https://github.com/meta/docusaurus'},
             {label: 'Discord', href: 'https://discord.gg/docusaurus'},
+            {label: 'Docusaurus', href: 'https://docusaurus.io'},
+          ],
+        },
+        {
+          title: '项目',
+          items: [
+            {label: '版本 3.10.2', href: 'https://github.com/facebook/docusaurus/releases'},
+            {label: 'MIT License', href: 'https://github.com/facebook/docusaurus/blob/main/LICENSE'},
+            {label: '贡献指南', href: 'https://github.com/facebook/docusaurus/blob/main/CONTRIBUTING.md'},
           ],
         },
       ],
-      copyright: `© ${new Date().getFullYear()} Docusaurus Contributors · MIT License`,
+      copyright: `© ${new Date().getFullYear()} Docusaurus Contributors · MIT License · LUMEN`,
     },
   } satisfies Preset.ThemeConfig,
 };

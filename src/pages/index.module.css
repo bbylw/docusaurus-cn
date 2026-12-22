@@ -1,23 +1,48 @@
 .page {
-  background: var(--bg);
+  position: relative;
+  background: #060712;
   color: var(--text);
   min-height: 100vh;
   overflow-x: clip;
+  --cx: 50vw;
+  --cy: 50vh;
+  --cursor-on: 0;
+}
+
+.cursorGlow {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: var(--cursor-on);
+  transition: opacity 0.5s ease;
+  background: radial-gradient(
+    420px circle at var(--cx) var(--cy),
+    rgba(255, 140, 96, 0.095),
+    rgba(155, 140, 255, 0.055) 38%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
 }
 
 .band {
-  background: var(--surface);
-  border-top: 1.5px solid var(--rule-strong);
-  border-bottom: 1.5px solid var(--rule-strong);
+  position: relative;
+  background: #f2f1f5;
+  color: #0b0b14;
 }
-
 
 .page section[id],
 .page > div[id] {
-  scroll-margin-top: calc(var(--ifm-navbar-height, 3.75rem) + 1.25rem);
+  scroll-margin-top: 4.5rem;
 }
 
-:where(.page) :focus-visible {
-  outline: 2px solid var(--signal);
-  outline-offset: 2px;
+.page :focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursorGlow {
+    display: none;
+  }
 }

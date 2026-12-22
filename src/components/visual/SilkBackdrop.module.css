@@ -1,0 +1,86 @@
+.root {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #060712;
+}
+
+.fallback {
+  position: absolute;
+  inset: -10%;
+  background:
+    radial-gradient(46% 70% at 76% 42%, rgba(255, 107, 61, 0.58), transparent 66%),
+    radial-gradient(40% 62% at 88% 22%, rgba(255, 176, 124, 0.36), transparent 68%),
+    radial-gradient(52% 70% at 98% 78%, rgba(155, 140, 255, 0.55), transparent 66%),
+    radial-gradient(60% 90% at 52% 52%, rgba(98, 64, 164, 0.25), transparent 70%),
+    #060712;
+  filter: saturate(112%);
+}
+
+.fallback::before {
+  content: '';
+  position: absolute;
+  inset: -18% -25%;
+  background: conic-gradient(
+    from 210deg at 60% 52%,
+    transparent 0deg,
+    rgba(255, 176, 124, 0.3) 36deg,
+    rgba(255, 107, 61, 0.42) 78deg,
+    transparent 126deg,
+    rgba(155, 140, 255, 0.42) 196deg,
+    transparent 252deg,
+    rgba(255, 176, 124, 0.28) 330deg,
+    transparent 360deg
+  );
+  filter: blur(52px);
+  opacity: 0.72;
+  animation: silkDrift 30s ease-in-out infinite alternate;
+}
+
+.cta .fallback {
+  background:
+    radial-gradient(45% 68% at 26% 48%, rgba(255, 107, 61, 0.52), transparent 66%),
+    radial-gradient(46% 70% at 72% 58%, rgba(155, 140, 255, 0.52), transparent 68%),
+    radial-gradient(34% 46% at 52% 24%, rgba(255, 176, 124, 0.3), transparent 70%),
+    #060712;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+.canvas[data-failed='true'] {
+  display: none;
+}
+
+.canvas.canvasReady {
+  opacity: 1;
+}
+
+@keyframes silkDrift {
+  0% {
+    transform: rotate(-3deg) scale(1.02) translate3d(-2%, 0, 0);
+  }
+  100% {
+    transform: rotate(4deg) scale(1.08) translate3d(3%, -2%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fallback::before {
+    animation: none;
+  }
+
+  .canvas {
+    transition: none;
+  }
+}

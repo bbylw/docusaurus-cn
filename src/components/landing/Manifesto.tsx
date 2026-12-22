@@ -1,75 +1,126 @@
+import {useEffect, useRef, type CSSProperties, type ReactNode} from 'react';
 import Reveal from './Reveal';
-import SectionHeading from './SectionHeading';
 import styles from './Manifesto.module.css';
 
-const statement = [
-  '好的文档站点应当长期可读，',
-  '也易于演进。',
-  'Docusaurus 把写作、结构与界面',
-  '拆成各自独立的层次：',
-  '内容写在 Markdown 里，',
-  '组织交给侧边栏，',
-  '外观交给可替换的 React 组件。',
+const LINES = [
+  {text: '好的文档，'},
+  {text: '不该只是被查阅。'},
+  {text: '它应当让人停下、读完，'},
+  {text: '然后忍不住说一句：'},
+  {text: '「这个项目，真讲究。」', em: true},
 ];
 
-const principles = [
+const PRINCIPLES = [
   {
-    index: '01',
-    tag: 'STATIC-FIRST',
-    title: '静态优先',
-    body: '构建产物为纯 HTML、CSS 与 JavaScript，部署简单，首屏迅速，不依赖运行时服务。',
+    no: '01',
+    title: '内容从容',
+    body: 'Markdown 只负责表达。文字保持轻盈，作者才能专注于真正重要的事。',
   },
   {
-    index: '02',
-    tag: 'CONTENT-FIRST',
-    title: '内容优先',
-    body: '写作留在 Markdown 与 MDX；站点的结构、侧边栏与导航由配置驱动，无需重复排版。',
+    no: '02',
+    title: '结构清晰',
+    body: '侧边栏、路由与版本化各司其职，让庞大的知识体系依然井然有序。',
   },
   {
-    index: '03',
-    tag: 'COMPONENT',
-    title: '组件化',
-    body: '页面中的每一处 UI 都是可替换的 React 组件，样式以 CSS 模块隔离，改动互不干扰。',
+    no: '03',
+    title: '界面自由',
+    body: 'React 组件与 design tokens 打开想象，每个站点都可以拥有自己的性格。',
   },
   {
-    index: '04',
-    tag: 'EXTENSIBLE',
-    title: '可扩展',
-    body: '插件、主题与预设组合出搜索、版本化与国际化等能力，按需接入。',
+    no: '04',
+    title: '交付迅速',
+    body: '静态 HTML、本地搜索与国际化一起就绪，编译完成的那一刻即可登场。',
   },
 ];
 
-export default function Manifesto() {
+export default function Manifesto(): ReactNode {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      el.style.setProperty('--p', '1');
+      return;
+    }
+
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const rect = el.getBoundingClientRect();
+      const viewport = window.innerHeight;
+      const start = viewport * 0.82;
+      const end = viewport * 0.14;
+      const raw = (start - rect.top) / Math.max(1, start - end);
+      const progress = Math.max(0, Math.min(1, raw));
+      el.style.setProperty('--p', progress.toFixed(4));
+    };
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, {passive: true});
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      window.cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
-    <section id="system" className={styles.section}>
-      <SectionHeading
-        kicker="Manifesto"
-        title="文档即一套可运行的系统"
-        description="写作、结构与界面分层组织，站点随项目长期演进。"
-      />
+    <section ref={sectionRef} id="manifesto" className={styles.section} aria-labelledby="manifesto-title">
+      <div className={styles.glowWarm} aria-hidden="true" />
+      <div className={styles.glowViolet} aria-hidden="true" />
+      <div className={styles.ring} aria-hidden="true" />
 
-      <div className={styles.statement}>
-        {statement.map((line, index) => (
-          <Reveal key={index} delay={index * 80}>
-            <p className={styles.line}>{line}</p>
-          </Reveal>
-        ))}
+      <div className={styles.inner}>
+        <div className={styles.topline}>
+          <span className={styles.eyebrow}>
+            <span className={styles.eyebrowDot} aria-hidden="true" />
+            A quiet obsession
+          </span>
+          <span className={styles.asideItalic} aria-hidden="true">
+            Docs should make you pause.
+          </span>
+        </div>
+
+        <h2 id="manifesto-title" className={styles.statement}>
+          {LINES.map((line, index) => (
+            <span
+              key={line.text}
+              className={`${styles.line} ${line.em ? styles.lineEm : ''}`}
+              style={{'--i': index, '--n': LINES.length - 1} as CSSProperties}>
+              {line.text}
+            </span>
+          ))}
+        </h2>
+
+        <div className={styles.bridge}>
+          <div className={styles.bridgeLabel}>
+            <span className={styles.bridgeRule} aria-hidden="true" />
+            <span>三层自由，一个整体</span>
+          </div>
+          <p className={styles.bridgeText}>
+            Docusaurus 把内容、结构与界面拆成自由的层次：写在 Markdown 里的保持从容，组织交给侧边栏与路由，外观交给 React 组件与设计 tokens。
+          </p>
+        </div>
+
+        <div className={styles.principles}>
+          {PRINCIPLES.map((item, index) => (
+            <Reveal key={item.no} delay={index * 70}>
+              <article className={styles.principle}>
+                <span className={styles.principleGlow} aria-hidden="true" />
+                <span className={styles.principleNo}>{item.no}</span>
+                <h3 className={styles.principleTitle}>{item.title}</h3>
+                <p className={styles.principleBody}>{item.body}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
       </div>
-
-      <ol className={styles.list}>
-        {principles.map((item, index) => (
-          <Reveal key={item.index} delay={index * 70}>
-            <li className={styles.row}>
-              <span className={styles.index}>{item.index}</span>
-              <div className={styles.rowBody}>
-                <h3 className={styles.rowTitle}>{item.title}</h3>
-                <p className={styles.rowText}>{item.body}</p>
-              </div>
-              <span className={styles.rowTag}>{item.tag}</span>
-            </li>
-          </Reveal>
-        ))}
-      </ol>
     </section>
   );
 }
