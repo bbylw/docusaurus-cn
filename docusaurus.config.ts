@@ -5,7 +5,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import {themes as prismThemes} from 'prism-react-renderer';
 
-const siteUrl = process.env.SITE_URL ?? 'https://bbylw.github.io';
+const siteUrl = process.env.SITE_URL ?? 'https://w404.nyc.mn';
 const baseUrl = process.env.BASE_URL ?? '/docusaurus-cn/';
 
 const config: Config = {
@@ -19,8 +19,8 @@ const config: Config = {
   projectName: 'docusaurus-cn',
   trailingSlash: false,
 
-  onBrokenLinks: 'warn',
-  onBrokenAnchors: 'warn',
+  onBrokenLinks: 'throw',
+  onBrokenAnchors: 'throw',
   onDuplicateRoutes: 'throw',
 
   future: {
@@ -109,6 +109,7 @@ const config: Config = {
   ],
 
   themeConfig: {
+    image: 'img/docusaurus-social-card.jpg',
     metadata: [
       {
         name: 'description',
