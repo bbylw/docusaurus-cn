@@ -1,0 +1,54 @@
+---
+description: "This theme provides a @theme/Mermaid component that is powered by mermaid. You can read more on diagrams documentation."
+title: "📦 theme-mermaid"
+sidebar_label: "📦 theme-mermaid"
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+This theme provides a `@theme/Mermaid` component that is powered by [mermaid](https://mermaid-js.github.io/). You can read more on [diagrams](/docs/markdown-features/diagrams) documentation.
+
+<Tabs groupId="package-manager">
+<TabItem value="npm" label="npm" default>
+
+```bash
+npm install --save @docusaurus/theme-mermaid
+```
+
+</TabItem>
+<TabItem value="yarn" label="Yarn">
+
+```bash
+yarn add @docusaurus/theme-mermaid
+```
+
+</TabItem>
+<TabItem value="pnpm" label="pnpm">
+
+```bash
+pnpm add @docusaurus/theme-mermaid
+```
+
+</TabItem>
+<TabItem value="bun" label="Bun">
+
+```bash
+bun add @docusaurus/theme-mermaid
+```
+
+</TabItem>
+</Tabs>
+
+## 配置 {/* #configuration */}
+
+```js title="docusaurus.config.js"
+export default {
+  themes: ['@docusaurus/theme-mermaid'],
+  // In order for Mermaid code blocks in Markdown to work,
+  // you also need to enable the Remark plugin with this option
+  markdown: {
+    mermaid: true,
+  },
+};
+```

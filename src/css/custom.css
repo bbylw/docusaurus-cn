@@ -1,0 +1,578 @@
+/*
+ * Docusaurus 3.10.2 — global design tokens and reading experience.
+ *
+ * Palette: warm paper, ink black, a single cinnabar accent.
+ * Type:    Noto Serif SC (Chinese serif), Instrument Serif (Latin italic),
+ *          Noto Sans SC (body), JetBrains Mono (labels / code).
+ */
+
+@import '@fontsource-variable/noto-serif-sc';
+@import '@fontsource-variable/noto-sans-sc';
+@import '@fontsource/instrument-serif';
+@import '@fontsource-variable/jetbrains-mono';
+
+:root {
+  /* ---- surfaces ---- */
+  --paper: #f4efe6;
+  --paper-raised: #fbf8f1;
+  --paper-inset: #ece5d6;
+  --ink: #201d18;
+  --ink-soft: #5b5346;
+  --ink-faint: #8a8172;
+  --hairline: rgba(32, 29, 24, 0.15);
+  --hairline-strong: rgba(32, 29, 24, 0.28);
+
+  /* ---- accent: cinnabar / brick red ---- */
+  --accent: #a63a28;
+  --accent-soft: #c05741;
+  --accent-tint: rgba(166, 58, 40, 0.1);
+  --selection: rgba(166, 58, 40, 0.18);
+
+  /* ---- type stacks ---- */
+  --font-serif: 'Noto Serif SC Variable', 'Songti SC', 'STSong', serif;
+  --font-latin-serif: 'Instrument Serif', 'Noto Serif SC Variable', serif;
+  --font-sans: 'Noto Sans SC Variable', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* ---- Docusaurus tokens mapped onto the palette ---- */
+  --ifm-background-color: var(--paper);
+  --ifm-color-emphasis-100: var(--paper-inset);
+  --ifm-color-emphasis-200: #e2dac8;
+  --ifm-color-emphasis-300: #cfc5ae;
+  --ifm-color-emphasis-400: #9b9079;
+  --ifm-color-emphasis-500: #6f6656;
+
+  --ifm-font-family-base: var(--font-sans);
+  --ifm-heading-font-family: var(--font-serif);
+  --ifm-code-font-family: var(--font-mono);
+
+  --ifm-font-color-base: var(--ink);
+  --ifm-heading-color: var(--ink);
+  --ifm-font-color-secondary: var(--ink-soft);
+  --ifm-color-content: var(--ink);
+  --ifm-color-content-secondary: var(--ink-soft);
+
+  --ifm-color-primary: var(--accent);
+  --ifm-color-primary-dark: #8f3122;
+  --ifm-color-primary-darker: #77291d;
+  --ifm-color-primary-darkest: #5c2017;
+  --ifm-color-primary-light: #b94a36;
+  --ifm-color-primary-lighter: #c86351;
+  --ifm-color-primary-lightest: #d98a7c;
+  --ifm-link-color: var(--accent);
+  --ifm-link-hover-color: var(--accent-soft);
+
+  --ifm-leading: 1.85;
+  --ifm-spacing-horizontal: 1.25rem;
+  --ifm-code-padding-horizontal: 0.35rem;
+  --ifm-code-padding-vertical: 0.15rem;
+  --ifm-code-font-size: 0.85rem;
+  --ifm-code-border-radius: 4px;
+
+  --ifm-table-border-color: var(--hairline);
+  --ifm-table-head-background: transparent;
+  --ifm-table-cell-padding: 0.65rem 0.85rem;
+
+  --ifm-navbar-background-color: var(--paper);
+  --ifm-navbar-shadow: none;
+  --ifm-menu-color: var(--ink-soft);
+  --ifm-toc-border-color: var(--hairline);
+
+  --ifm-global-radius: 6px;
+}
+
+[data-theme='dark'] {
+  --paper: #171410;
+  --paper-raised: #1e1a15;
+  --paper-inset: #221d16;
+  --ink: #ece4d6;
+  --ink-soft: #a89e8c;
+  --ink-faint: #7d7463;
+  --hairline: rgba(236, 228, 214, 0.16);
+  --hairline-strong: rgba(236, 228, 214, 0.3);
+
+  --accent: #d96b54;
+  --accent-soft: #e2846f;
+  --accent-tint: rgba(217, 107, 84, 0.14);
+  --selection: rgba(217, 107, 84, 0.26);
+
+  --ifm-background-color: var(--paper);
+  --ifm-color-emphasis-100: var(--paper-inset);
+  --ifm-color-emphasis-200: #2c261e;
+  --ifm-color-emphasis-300: #3a3227;
+  --ifm-color-emphasis-400: #6b6150;
+  --ifm-color-emphasis-500: #8d8270;
+
+  --ifm-font-color-base: var(--ink);
+  --ifm-heading-color: var(--ink);
+  --ifm-font-color-secondary: var(--ink-soft);
+  --ifm-color-content: var(--ink);
+  --ifm-color-content-secondary: var(--ink-soft);
+
+  --ifm-color-primary: var(--accent);
+  --ifm-color-primary-dark: #c25a45;
+  --ifm-color-primary-darker: #a94c3a;
+  --ifm-color-primary-darkest: #873d2e;
+  --ifm-color-primary-light: #e07d68;
+  --ifm-color-primary-lighter: #e79482;
+  --ifm-color-primary-lightest: #efb4a7;
+  --ifm-link-color: var(--accent);
+  --ifm-link-hover-color: var(--accent-soft);
+
+  --ifm-navbar-background-color: var(--paper);
+  --ifm-table-border-color: var(--hairline);
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+code {
+  font-family: var(--font-mono);
+  background: var(--paper-inset);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------ */
+/* Navbar — refined default, no swizzle                                */
+/* ------------------------------------------------------------------ */
+
+.navbar {
+  border-bottom: 1px solid var(--hairline);
+  background: var(--paper);
+  padding: 0 var(--ifm-spacing-horizontal);
+}
+
+.navbar__brand {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.navbar__title {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+}
+
+.navbar__link {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: var(--ink);
+}
+
+.navbar__link--active {
+  box-shadow: inset 0 -1px 0 var(--accent);
+}
+
+.navbar__toggle {
+  color: var(--ink);
+}
+
+.navbar-sidebar__brand {
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* ------------------------------------------------------------------ */
+/* Doc sidebar                                                         */
+/* ------------------------------------------------------------------ */
+
+.menu {
+  padding: 1.25rem 0.5rem;
+  font-size: 0.92rem;
+}
+
+.menu__list-item {
+  margin: 0.1rem 0;
+}
+
+.menu__link {
+  border-radius: 4px;
+  padding: 0.45rem 0.7rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.menu__link:hover {
+  background: var(--paper-inset);
+  color: var(--ink);
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.menu__caret:before {
+  border-color: var(--ink-faint);
+}
+
+.theme-doc-sidebar-container {
+  border-right: 1px solid var(--hairline);
+}
+
+/* ------------------------------------------------------------------ */
+/* Article typography                                                  */
+/* ------------------------------------------------------------------ */
+
+.markdown {
+  font-family: var(--font-sans);
+  line-height: 1.85;
+}
+
+.markdown > h1 {
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+  line-height: 1.25;
+  margin-bottom: 1.25rem;
+}
+
+.markdown > h2 {
+  font-size: clamp(1.45rem, 2.4vw, 1.75rem);
+  margin-top: 2.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.markdown > h3 {
+  font-size: 1.2rem;
+  margin-top: 2rem;
+}
+
+.markdown p {
+  margin: 1rem 0;
+}
+
+.markdown blockquote {
+  border-left: 2px solid var(--accent);
+  background: var(--paper-raised);
+  color: var(--ink-soft);
+  padding: 0.75rem 1.1rem;
+  margin: 1.5rem 0;
+}
+
+.markdown ul,
+.markdown ol {
+  padding-left: 1.4rem;
+}
+
+.markdown li {
+  margin: 0.4rem 0;
+}
+
+/* Right-side table of contents */
+
+.table-of-contents {
+  font-size: 0.85rem;
+  border-left: 1px solid var(--hairline);
+  padding-left: 0.9rem;
+}
+
+.table-of-contents__link {
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.table-of-contents__link:hover,
+.table-of-contents__link--active {
+  color: var(--accent);
+}
+
+.table-of-contents > .table-of-contents__item {
+  margin: 0.3rem 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Code blocks                                                         */
+/* ------------------------------------------------------------------ */
+
+.theme-code-block {
+  border: 1px solid var(--hairline);
+  border-radius: var(--ifm-global-radius);
+  background: var(--paper-inset);
+  margin: 1.5rem 0;
+}
+
+.theme-code-block pre {
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.75;
+  padding: 1rem 1.15rem;
+}
+
+.theme-code-block code {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.code-block-title,
+.theme-code-block .codeBlockTitle {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+  background: var(--paper-raised);
+  border-bottom: 1px solid var(--hairline);
+  padding: 0.4rem 1rem;
+}
+
+/* Inline code emphasis */
+
+.markdown code {
+  font-size: 0.85em;
+}
+
+/* ------------------------------------------------------------------ */
+/* Admonitions                                                        */
+/* ------------------------------------------------------------------ */
+
+.alert {
+  border: 1px solid var(--hairline);
+  border-left-width: 2px;
+  border-radius: var(--ifm-global-radius);
+  background: var(--paper-raised);
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.alert--primary {
+  border-left-color: var(--accent);
+}
+
+.alert--secondary {
+  border-left-color: var(--ink-faint);
+}
+
+.alert--info {
+  border-left-color: var(--accent);
+}
+
+.alert--success {
+  border-left-color: #4f7a52;
+}
+
+.alert--warning {
+  border-left-color: #b98a2e;
+}
+
+.alert--danger {
+  border-left-color: #a63a28;
+}
+
+.alert__title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.alert .markdown {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Tabs                                                                */
+/* ------------------------------------------------------------------ */
+
+.tabs {
+  border-bottom: 1px solid var(--hairline);
+  margin: 1.25rem 0;
+}
+
+.tabs__item {
+  font-family: var(--font-sans);
+  color: var(--ink-soft);
+  border-bottom: 1px solid transparent;
+  padding: 0.55rem 1rem;
+}
+
+.tabs__item:hover {
+  color: var(--ink);
+}
+
+.tabs__item--active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ------------------------------------------------------------------ */
+/* Tables                                                              */
+/* ------------------------------------------------------------------ */
+
+.markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.9rem;
+}
+
+.markdown th {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-align: left;
+  border-bottom: 1px solid var(--hairline-strong);
+  padding: var(--ifm-table-cell-padding);
+}
+
+.markdown td {
+  border-bottom: 1px solid var(--hairline);
+  padding: var(--ifm-table-cell-padding);
+}
+
+.markdown tr:last-child td {
+  border-bottom: none;
+}
+
+.markdown table code {
+  font-size: 0.82em;
+}
+
+/* ------------------------------------------------------------------ */
+/* Local search (docusaurus-search-local) — themed via its CSS vars   */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --search-local-modal-background: var(--paper-raised);
+  --search-local-modal-shadow: 0 18px 50px rgba(32, 29, 24, 0.18);
+  --search-local-hit-background: var(--paper-inset);
+  --search-local-hit-color: var(--ink);
+  --search-local-highlight-color: var(--accent);
+  --search-local-muted-color: var(--ink-faint);
+  --search-local-input-active-border-color: var(--hairline-strong);
+}
+
+[data-theme='dark'] {
+  --search-local-modal-background: var(--paper-raised);
+  --search-local-modal-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+  --search-local-hit-background: var(--paper-inset);
+  --search-local-hit-color: var(--ink);
+  --search-local-highlight-color: var(--accent);
+  --search-local-muted-color: var(--ink-faint);
+  --search-local-input-active-border-color: var(--hairline-strong);
+}
+
+/* ------------------------------------------------------------------ */
+/* Footer baseline                                                     */
+/* ------------------------------------------------------------------ */
+
+.footer {
+  background: var(--paper-raised);
+  border-top: 1px solid var(--hairline);
+  color: var(--ink-soft);
+}
+
+.footer__bottom {
+  border-top: 1px solid var(--hairline);
+}
+
+/* ------------------------------------------------------------------ */
+/* Small print helpers                                                 */
+/* ------------------------------------------------------------------ */
+
+.pagination-nav {
+  border-top: 1px solid var(--hairline);
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+}
+
+/* Slim scrollbar that stays quiet in both themes */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+  border: 2px solid var(--paper);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (max-width: 996px) {
+  .theme-doc-sidebar-container {
+    border-right: none;
+  }
+}
+
+/* Keep the GitHub link typographic: no external-link glyph. */
+.navbar-github-link svg {
+  display: none;
+}
+
+/* Explicit dark/light tokens for navbar + footer links (Infima defaults are fixed light/dark). */
+:root {
+  --ifm-navbar-link-color: var(--ink-soft);
+  --ifm-navbar-link-hover-color: var(--ink);
+  --ifm-navbar-link-active-color: var(--ink);
+  --ifm-footer-color: var(--ink-soft);
+  --ifm-footer-link-color: var(--ink-soft);
+  --ifm-footer-link-hover-color: var(--accent);
+  --ifm-footer-title-color: var(--ink);
+}
+
+.navbar__brand,
+.navbar__title {
+  color: var(--ink);
+}
+
+.navbar__brand:hover,
+.navbar__brand:hover .navbar__title {
+  color: var(--ink);
+}
+
+.navbar__link {
+  color: var(--ink-soft);
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: var(--ink);
+}
+
+.footer,
+.footer a {
+  color: var(--ink-soft);
+}
+
+.footer a:hover {
+  color: var(--accent);
+}

@@ -1,0 +1,125 @@
+---
+description: "The default Global Site Tag (gtag.js) plugin. 它是一个 JavaScript 标签框架和 API，允许你将事件数据发送到 Google Analytics, Google Ads 和 Google Marketing Platform。本章节会介绍如何配置 Docusaurus 站点以为 Google Analytics 启用全局网站标签。"
+title: "📦 plugin-google-gtag"
+sidebar_label: "📦 plugin-google-gtag"
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+The default [Global Site Tag (gtag.js)](https://developers.google.com/tag-platform/gtagjs) plugin. 它是一个 JavaScript 标签框架和 API，允许你将事件数据发送到 Google Analytics, Google Ads 和 Google Marketing Platform。本章节会介绍如何配置 Docusaurus 站点以为 Google Analytics 启用全局网站标签。
+
+:::tip
+
+You can use [Google's Tag Assistant](https://tagassistant.google.com/) tool to check if your gtag is set up correctly!
+
+:::
+
+:::warning production only
+
+This plugin is always inactive in development and **only active in production** to avoid polluting the analytics statistics.
+
+:::
+
+## 安装流程 {/* #installation */}
+
+<Tabs groupId="package-manager">
+<TabItem value="npm" label="npm" default>
+
+```bash
+npm install --save @docusaurus/plugin-google-gtag
+```
+
+</TabItem>
+<TabItem value="yarn" label="Yarn">
+
+```bash
+yarn add @docusaurus/plugin-google-gtag
+```
+
+</TabItem>
+<TabItem value="pnpm" label="pnpm">
+
+```bash
+pnpm add @docusaurus/plugin-google-gtag
+```
+
+</TabItem>
+<TabItem value="bun" label="Bun">
+
+```bash
+bun add @docusaurus/plugin-google-gtag
+```
+
+</TabItem>
+</Tabs>
+
+:::tip
+
+If you use the preset `@docusaurus/preset-classic`, you don't need to install this plugin as a dependency.
+
+You can configure this plugin through the [preset options](/docs/using-plugins#docusauruspreset-classic).
+
+:::
+
+## 配置 {/* #configuration */}
+
+接受的字段：
+
+| 参数 | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `trackingID` | `string \| string[]` | **Required** | 你的 gtag 服务的 tracking ID。 It is possible to provide multiple ids. |
+| `anonymizeIP` | `boolean` | `false` | 发送请求时是否使用匿名 IP。 |
+
+### 示例配置 {/* #ex-config */}
+
+你可以通过预设选项或插件选项来配置这个插件。
+
+:::tip
+
+大多数 Docusaurus 用户通过预设选项配置此插件。
+
+:::
+
+<Tabs>
+<TabItem value="预设选项" label="预设选项" default>
+
+如果你使用预设，你可以通过[预设选项](/docs/using-plugins#docusauruspreset-classic)配置这个插件：
+
+```js title="docusaurus.config.js"
+module.exports = {
+  presets: [
+    [
+      '@docusaurus/preset-classic',
+      {
+        gtag: {
+          trackingID: 'G-999X9XX9XX',
+          anonymizeIP: true,
+        },
+      },
+    ],
+  ],
+};
+```
+
+</TabItem>
+<TabItem value="插件选项" label="插件选项">
+
+如果你用的是独立插件，直接向插件提供选项：
+
+```js title="docusaurus.config.js"
+module.exports = {
+  plugins: [
+    [
+      '@docusaurus/plugin-google-gtag',
+      {
+        trackingID: 'G-999X9XX9XX',
+        anonymizeIP: true,
+      },
+    ],
+  ],
+};
+```
+
+</TabItem>
+</Tabs>

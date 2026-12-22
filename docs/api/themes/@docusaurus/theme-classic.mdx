@@ -1,0 +1,114 @@
+---
+description: "Docusaurus 的经典主题。"
+title: "📦 theme-classic"
+sidebar_label: "📦 theme-classic"
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Docusaurus 的经典主题。
+
+You can refer to the [theme configuration page](/docs/api/themes/configuration) for more details on the configuration.
+
+<Tabs groupId="package-manager">
+<TabItem value="npm" label="npm" default>
+
+```bash
+npm install --save @docusaurus/theme-classic
+```
+
+</TabItem>
+<TabItem value="yarn" label="Yarn">
+
+```bash
+yarn add @docusaurus/theme-classic
+```
+
+</TabItem>
+<TabItem value="pnpm" label="pnpm">
+
+```bash
+pnpm add @docusaurus/theme-classic
+```
+
+</TabItem>
+<TabItem value="bun" label="Bun">
+
+```bash
+bun add @docusaurus/theme-classic
+```
+
+</TabItem>
+</Tabs>
+
+:::tip
+
+If you have installed `@docusaurus/preset-classic`, you don't need to install it as a dependency.
+
+:::
+
+## 配置 {/* #configuration */}
+
+接受的字段：
+
+| 选项 | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `customCss` | `string[] \| string` | `[]` | Stylesheets to be imported globally as [client modules](/docs/advanced/client#client-modules). 相对文件路径会基于站点目录解析。 |
+
+:::note 备注
+
+Most configuration for the theme is done in `themeConfig`, which can be found in [theme configuration](/docs/api/themes/configuration).
+
+:::
+
+### 示例配置 {/* #ex-config */}
+
+你可以通过预设选项或插件选项来配置这个主题。
+
+:::tip
+
+大多数 Docusaurus 用户通过预设选项配置此插件。
+
+:::
+
+<Tabs>
+<TabItem value="预设选项" label="预设选项" default>
+
+如果你使用预设，你可以通过[预设选项](/docs/using-plugins#docusauruspreset-classic)配置这个插件：
+
+```js title="docusaurus.config.js"
+module.exports = {
+  presets: [
+    [
+      '@docusaurus/preset-classic',
+      {
+        theme: {
+          customCss: './src/css/custom.css',
+        },
+      },
+    ],
+  ],
+};
+```
+
+</TabItem>
+<TabItem value="插件选项" label="插件选项">
+
+如果你用的是独立插件，直接向插件提供选项：
+
+```js title="docusaurus.config.js"
+module.exports = {
+  plugins: [
+    [
+      '@docusaurus/theme-classic',
+      {
+        customCss: './src/css/custom.css',
+      },
+    ],
+  ],
+};
+```
+
+</TabItem>
+</Tabs>

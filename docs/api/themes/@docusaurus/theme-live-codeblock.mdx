@@ -1,0 +1,58 @@
+---
+description: "This theme provides a @theme/CodeBlock component that is powered by react-live. You can read more on interactive code editor documentation."
+title: "📦 theme-live-codeblock"
+sidebar_label: "📦 theme-live-codeblock"
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+This theme provides a `@theme/CodeBlock` component that is powered by [react-live](https://commerce.nearform.com/open-source/react-live/). You can read more on [interactive code editor](/docs/markdown-features/code-blocks#interactive-code-editor) documentation.
+
+<Tabs groupId="package-manager">
+<TabItem value="npm" label="npm" default>
+
+```bash
+npm install --save @docusaurus/theme-live-codeblock
+```
+
+</TabItem>
+<TabItem value="yarn" label="Yarn">
+
+```bash
+yarn add @docusaurus/theme-live-codeblock
+```
+
+</TabItem>
+<TabItem value="pnpm" label="pnpm">
+
+```bash
+pnpm add @docusaurus/theme-live-codeblock
+```
+
+</TabItem>
+<TabItem value="bun" label="Bun">
+
+```bash
+bun add @docusaurus/theme-live-codeblock
+```
+
+</TabItem>
+</Tabs>
+
+### 配置 {/* #configuration */}
+
+```js title="docusaurus.config.js"
+export default {
+  plugins: ['@docusaurus/theme-live-codeblock'],
+  themeConfig: {
+    liveCodeBlock: {
+      /**
+       * The position of the live playground, above or under the editor
+       * Possible values: "top" | "bottom"
+       */
+      playgroundPosition: 'bottom',
+    },
+  },
+};
+```

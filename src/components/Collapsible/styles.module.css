@@ -1,0 +1,57 @@
+.collapsible {
+  margin: 1.25rem 0;
+  border: 1px solid var(--hairline, rgba(32, 29, 24, 0.15));
+  border-radius: var(--ifm-global-radius, 6px);
+  background: var(--paper-raised, transparent);
+  overflow: hidden;
+}
+
+.summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  padding: 0.8rem 1.1rem;
+  font-family: var(--font-serif, var(--ifm-heading-font-family));
+  font-weight: 600;
+  color: var(--ink, var(--ifm-font-color-base));
+  line-height: 1.6;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary::before {
+  content: '';
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 1.5px solid var(--accent, var(--ifm-color-primary));
+  border-bottom: 1.5px solid var(--accent, var(--ifm-color-primary));
+  transform: rotate(-45deg);
+  transition: transform 160ms ease;
+  align-self: center;
+}
+
+.collapsible[open] > .summary::before {
+  transform: rotate(45deg);
+}
+
+.summary:hover {
+  color: var(--accent, var(--ifm-color-primary));
+}
+
+.content {
+  padding: 0.1rem 1.1rem 1rem;
+  border-top: 1px solid var(--hairline, rgba(32, 29, 24, 0.15));
+}
+
+.content > :first-child {
+  margin-top: 0.8rem;
+}
+
+.content > :last-child {
+  margin-bottom: 0;
+}

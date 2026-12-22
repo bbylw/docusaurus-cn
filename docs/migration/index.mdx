@@ -1,0 +1,109 @@
+---
+description: "Docusaurus 的版本号是基于 major.minor.patch 方案，并遵从语义化版本规范。"
+title: "升级 Docusaurus"
+sidebar_label: "升级"
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+Docusaurus 的版本号是基于 `major.minor.patch` 方案，并遵从[**语义化版本**](https://semver.org/lang/zh-CN/)规范。
+
+**破坏性更改**只在主版本号（major）升级时发布，并在以下升级指南中详细记录。
+
+- [到 Docusaurus v3](/docs/migration/v3)：此文档将会帮助你将站点从 Docusaurus v2 升级到 Docusaurus v3。
+
+- [到 Docusaurus v2](/docs/migration/v2)：5 个项目
+
+## Troubleshooting upgrades {/* #troubleshooting-upgrades */}
+
+When upgrading Docusaurus you may experience issues caused by mismatching cached dependencies - there are a few troubleshooting steps you should perform to resolve these common issues before reporting a bug or seeking support.
+
+### Run the `clear` command {/* #run-the-clear-command */}
+
+This CLI command is used to clear a Docusaurus site's generated assets, caches and build artifacts.
+
+<Tabs groupId="package-manager">
+<TabItem value="npm" label="npm" default>
+
+```bash
+npm run clear
+```
+
+</TabItem>
+<TabItem value="yarn" label="Yarn">
+
+```bash
+yarn clear
+```
+
+</TabItem>
+<TabItem value="pnpm" label="pnpm">
+
+```bash
+pnpm run clear
+```
+
+</TabItem>
+<TabItem value="bun" label="Bun">
+
+```bash
+bun run clear
+```
+
+</TabItem>
+</Tabs>
+
+### Remove `node_modules` and your lock file(s) {/* #remove-node\_modules-and-your-lock-files */}
+
+Remove the `node_modules` folder and your package manager's lock file using the following:
+
+<Tabs>
+<TabItem value="bash" label="Bash" default>
+
+```bash
+rm -rf node_modules yarn.lock package-lock.json
+```
+
+</TabItem>
+<TabItem value="powershell" label="PowerShell">
+
+```powershell
+@('node_modules','yarn.lock','package-lock.json') | Remove-Item -Force -Recurse -ErrorAction SilentlyContinue
+```
+
+</TabItem>
+</Tabs>
+
+Then reinstall packages and regenerate the `lock` file using:
+
+<Tabs groupId="package-manager">
+<TabItem value="npm" label="npm" default>
+
+```bash
+npm install
+```
+
+</TabItem>
+<TabItem value="yarn" label="Yarn">
+
+```bash
+yarn install
+```
+
+</TabItem>
+<TabItem value="pnpm" label="pnpm">
+
+```bash
+pnpm install
+```
+
+</TabItem>
+<TabItem value="bun" label="Bun">
+
+```bash
+bun install
+```
+
+</TabItem>
+</Tabs>

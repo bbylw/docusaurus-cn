@@ -1,0 +1,76 @@
+---
+description: "A Rsdoctor plugin can help you troubleshoot the bundling phase of your Docusaurus site, supporting both Webpack and Rspack."
+title: "📦 plugin-rsdoctor"
+sidebar_label: "📦 plugin-rsdoctor"
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+A [Rsdoctor](https://rsdoctor.dev/) plugin can help you troubleshoot the bundling phase of your Docusaurus site, supporting both Webpack and Rspack.
+
+:::tip
+
+Use it to figure out which plugin or loader is slowing down the bundler, and focus your efforts on optimizing the bottleneck.
+
+:::
+
+## 安装流程 {/* #installation */}
+
+<Tabs groupId="package-manager">
+<TabItem value="npm" label="npm" default>
+
+```bash
+npm install --save @docusaurus/plugin-rsdoctor
+```
+
+</TabItem>
+<TabItem value="yarn" label="Yarn">
+
+```bash
+yarn add @docusaurus/plugin-rsdoctor
+```
+
+</TabItem>
+<TabItem value="pnpm" label="pnpm">
+
+```bash
+pnpm add @docusaurus/plugin-rsdoctor
+```
+
+</TabItem>
+<TabItem value="bun" label="Bun">
+
+```bash
+bun add @docusaurus/plugin-rsdoctor
+```
+
+</TabItem>
+</Tabs>
+
+## 配置 {/* #configuration */}
+
+接受的字段：
+
+| 参数 | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `rsdoctorOptions` | `object` | `{}` | The [Rsdoctor bundler plugin options](https://rsdoctor.dev/config/options/options), forwarded as is |
+
+### 示例配置 {/* #ex-config */}
+
+你可以通过插件选项来配置这个插件。
+
+```js title="docusaurus.config.js"
+export default {
+  plugins: [
+    [
+      'rsdoctor',
+      {
+        rsdoctorOptions: {
+          mode: 'lite',
+        },
+      },
+    ],
+  ],
+};
+```

@@ -1,0 +1,65 @@
+.browserWindow {
+  border: 1px solid var(--hairline);
+  border-radius: var(--ifm-global-radius);
+  box-shadow: none;
+  margin-bottom: var(--ifm-leading);
+  background: var(--paper-raised);
+  overflow: hidden;
+}
+
+.browserWindowHeader {
+  align-items: center;
+  background: var(--paper-inset);
+  display: flex;
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.buttons {
+  white-space: nowrap;
+}
+
+.browserWindowAddressBar {
+  flex: 1 0;
+  margin: 0 1rem 0 0.5rem;
+  border-radius: 4px;
+  background-color: var(--paper-raised);
+  color: var(--ink-soft);
+  padding: 5px 12px;
+  font:
+    400 0.78rem var(--font-mono);
+  user-select: none;
+}
+
+.dot {
+  margin-right: 6px;
+  margin-top: 4px;
+  height: 10px;
+  width: 10px;
+  background-color: var(--ifm-color-emphasis-300);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.browserWindowMenuIcon {
+  margin-left: auto;
+}
+
+.bar {
+  width: 16px;
+  height: 2px;
+  background-color: var(--ifm-color-emphasis-400);
+  margin: 3px 0;
+  display: block;
+}
+
+.browserWindowBody {
+  background-color: var(--paper-raised);
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+  padding: 1rem;
+}
+
+.browserWindowBody > *:last-child {
+  margin-bottom: 0;
+}

@@ -1,0 +1,25 @@
+.apiTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.apiTable tbody tr {
+  border-bottom: 1px solid var(--hairline);
+  transition: background 0.2s ease;
+}
+
+.apiTable tbody tr:last-child {
+  border-bottom: none;
+}
+
+.apiTable tbody tr:focus,
+.apiTable tbody tr:hover {
+  outline: none;
+  background: var(--paper-raised);
+  cursor: pointer;
+}
+
+.apiTable code {
+  cursor: text;
+}

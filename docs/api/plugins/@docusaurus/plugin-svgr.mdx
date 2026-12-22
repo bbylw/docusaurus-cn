@@ -1,0 +1,108 @@
+---
+description: "SVGR插件用于在构建时间将SVG 文件自动转换为React组件。"
+title: "📦 plugin-svgr"
+sidebar_label: "📦 plugin-svgr"
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+[SVGR](https://react-svgr.com/)插件用于在构建时间将SVG 文件自动转换为React组件。
+
+## 安装流程 {/* #installation */}
+
+<Tabs groupId="package-manager">
+<TabItem value="npm" label="npm" default>
+
+```bash
+npm install --save @docusaurus/plugin-svgr
+```
+
+</TabItem>
+<TabItem value="yarn" label="Yarn">
+
+```bash
+yarn add @docusaurus/plugin-svgr
+```
+
+</TabItem>
+<TabItem value="pnpm" label="pnpm">
+
+```bash
+pnpm add @docusaurus/plugin-svgr
+```
+
+</TabItem>
+<TabItem value="bun" label="Bun">
+
+```bash
+bun add @docusaurus/plugin-svgr
+```
+
+</TabItem>
+</Tabs>
+
+:::tip
+
+If you use the preset `@docusaurus/preset-classic`, you don't need to install this plugin as a dependency.
+
+You can configure this plugin through the [preset options](/docs/using-plugins#docusauruspreset-classic).
+
+:::
+
+## 配置 {/* #configuration */}
+
+接受的字段：
+
+| 参数 | 类型 | 默认值 | 描述 |
+| --- | --- | --- | --- |
+| `svgrConfig` | `object` | `{}` | The [SVGR config options](https://react-svgr.com/docs/options/), forwarded as is |
+
+### 示例配置 {/* #ex-config */}
+
+你可以通过插件选项来配置这个插件。
+
+<Tabs>
+<TabItem value="预设选项" label="预设选项" default>
+
+如果你使用预设，你可以通过[预设选项](/docs/using-plugins#docusauruspreset-classic)配置这个插件：
+
+```js title="docusaurus.config.js"
+module.exports = {
+  presets: [
+    [
+      '@docusaurus/preset-classic',
+      {
+        svgr: {
+          svgrConfig: {
+            /* SVGR config */
+          },
+        },
+      },
+    ],
+  ],
+};
+```
+
+</TabItem>
+<TabItem value="插件选项" label="插件选项">
+
+如果你用的是独立插件，直接向插件提供选项：
+
+```js title="docusaurus.config.js"
+module.exports = {
+  plugins: [
+    [
+      '@docusaurus/plugin-svgr',
+      {
+        svgrConfig: {
+          /* SVGR config */
+        },
+      },
+    ],
+  ],
+};
+```
+
+</TabItem>
+</Tabs>
