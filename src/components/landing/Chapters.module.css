@@ -434,45 +434,162 @@
   -webkit-text-fill-color: transparent;
 }
 
-.pipeline {
+.pipeConsole {
   position: relative;
   z-index: 2;
+  max-width: 410px;
+  margin-top: 1.15rem;
+  border-radius: 18px;
+  background: rgba(6, 7, 18, 0.66);
+  border: 1px solid rgba(155, 140, 255, 0.2);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.pipeBar {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-  flex-wrap: wrap;
-  margin-top: 2.2rem;
+  gap: 0.55rem;
+  padding: 0.6rem 0.95rem;
+  border-bottom: 1px solid rgba(244, 239, 231, 0.08);
+}
+
+.pipeDots {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.pipeDots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(244, 239, 231, 0.18);
+}
+
+.pipeDots i:first-child {
+  background: #B8A9FF;
+  box-shadow: 0 0 10px rgba(155, 140, 255, 0.75);
+}
+
+.pipeFile {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: rgba(244, 239, 231, 0.56);
+}
+
+.pipeLive {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 176, 124, 0.9);
+}
+
+.pipeLive i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #FF6B3D;
+  box-shadow: 0 0 10px rgba(255, 107, 61, 0.9);
+  animation: chPulse 2.2s ease-in-out infinite;
+}
+
+.pipeRail {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 0.35rem;
+  padding: 0.95rem 1rem 0.9rem;
+}
+
+.pipeRail::before {
+  content: '';
+  position: absolute;
+  left: 1.4rem;
+  right: 1.4rem;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(155, 140, 255, 0.18), rgba(255, 176, 124, 0.28), rgba(155, 140, 255, 0.18));
+  pointer-events: none;
 }
 
 .pipeNode {
-  padding: 0.45rem 0.9rem;
-  border-radius: 999px;
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  padding: 0.55rem 0.6rem;
+  border-radius: 12px;
+  border: 1px solid rgba(244, 239, 231, 0.14);
+  background: rgba(11, 13, 31, 0.86);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.v3:hover .pipeNodeOn {
+  transform: translateY(-2px);
+}
+
+.pipeTag {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.05em;
-  color: rgba(244, 239, 231, 0.78);
-  background: rgba(244, 239, 231, 0.06);
-  border: 1px solid rgba(244, 239, 231, 0.16);
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  color: rgba(155, 140, 255, 0.8);
+}
+
+.pipeName {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #F4EFE7;
+  white-space: nowrap;
+}
+
+.pipeMeta {
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  color: rgba(244, 239, 231, 0.42);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .pipeNodeOn {
-  color: #180B06;
-  font-weight: 700;
-  background: linear-gradient(110deg, #FFB07C, #FF6B3D);
-  border-color: transparent;
-  box-shadow: 0 0 22px rgba(255, 107, 61, 0.45);
+  border-color: rgba(255, 176, 124, 0.42);
+  background: linear-gradient(150deg, rgba(255, 176, 124, 0.15), rgba(155, 140, 255, 0.12));
+  box-shadow: 0 0 22px rgba(255, 107, 61, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.pipeNodeOn .pipeTag {
+  color: #FFB07C;
+}
+
+.pipeNodeOn .pipeName {
+  color: #FFF7ED;
 }
 
 .pipeTrack {
   position: relative;
-  width: 40px;
+  flex: 0 0 22px;
+  align-self: center;
   height: 1px;
-  background: linear-gradient(90deg, rgba(155, 140, 255, 0.3), rgba(255, 176, 124, 0.5));
+  background: linear-gradient(90deg, rgba(155, 140, 255, 0.24), rgba(255, 176, 124, 0.55));
 }
 
 .pipeDot {
   position: absolute;
-  top: -2.5px;
+  top: -2px;
   left: 0;
   width: 5px;
   height: 5px;
@@ -480,6 +597,69 @@
   background: #B8A9FF;
   box-shadow: 0 0 10px rgba(155, 140, 255, 0.9);
   animation: chPipe 2.4s ease-in-out infinite;
+}
+
+.pipeStream {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  padding: 0.72rem 1rem 0.82rem;
+  border-top: 1px solid rgba(244, 239, 231, 0.08);
+  background: rgba(11, 13, 31, 0.42);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  line-height: 1.4;
+  color: rgba(244, 239, 231, 0.6);
+}
+
+.streamLine {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.streamLine span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.streamLine em {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(155, 140, 255, 0.8);
+}
+
+.streamPrompt {
+  flex: 0 0 auto;
+  width: 0.55rem;
+  font-style: normal;
+  font-weight: 700;
+  color: #FFB07C;
+}
+
+.streamOk,
+.streamPulse {
+  flex: 0 0 auto;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #B8A9FF;
+  box-shadow: 0 0 8px rgba(155, 140, 255, 0.75);
+}
+
+.streamPulse {
+  background: #FF6B3D;
+  box-shadow: 0 0 10px rgba(255, 107, 61, 0.85);
+  animation: chPulse 2s ease-in-out infinite;
+}
+
+.streamHot {
+  color: #FFB07C !important;
 }
 
 /* --- v4: near-black glass, iridescent edge, config snippet ----------- */
@@ -515,45 +695,194 @@
   -webkit-text-fill-color: transparent;
 }
 
-.config {
+.configPanel {
   position: relative;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-  margin-top: 1.7rem;
-  padding: 1.15rem 1.25rem;
+  max-width: 410px;
+  margin-top: 1.15rem;
   border-radius: 18px;
-  background: rgba(6, 7, 18, 0.6);
-  border: 1px solid rgba(244, 239, 231, 0.1);
+  background: rgba(6, 7, 18, 0.68);
+  border: 1px solid rgba(244, 239, 231, 0.12);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.configBar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.95rem;
+  border-bottom: 1px solid rgba(244, 239, 231, 0.09);
+  background: rgba(11, 13, 31, 0.45);
+}
+
+.configDots {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.configDots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(244, 239, 231, 0.18);
+}
+
+.configDots i:first-child {
+  background: #FF6B3D;
+  box-shadow: 0 0 10px rgba(255, 107, 61, 0.8);
+}
+
+.configFile {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  color: rgba(244, 239, 231, 0.58);
+}
+
+.configState {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #FFB07C;
+}
+
+.configState i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #FFB07C;
+  box-shadow: 0 0 9px rgba(255, 107, 61, 0.85);
+}
+
+.configCode {
+  display: flex;
+  flex-direction: column;
+  gap: 0.06rem;
+  padding: 0.72rem 0.85rem 0.68rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.58;
 }
 
 .configLine {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  line-height: 1.6;
-  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.08rem 0.35rem 0.08rem 0.3rem;
+  border-left: 2px solid transparent;
+  border-radius: 6px;
+  transition: background 0.25s ease;
+}
+
+.configLineOn {
+  border-left-color: #FF6B3D;
+  background: linear-gradient(90deg, rgba(255, 107, 61, 0.16), rgba(255, 107, 61, 0) 78%);
+  box-shadow: 0 0 20px rgba(255, 107, 61, 0.08);
+}
+
+.cfgNo {
+  flex: 0 0 1.1rem;
+  text-align: right;
+  font-size: 0.54rem;
+  color: rgba(244, 239, 231, 0.24);
+  user-select: none;
+}
+
+.cfgCode {
+  display: block;
+  min-width: 0;
+  white-space: pre;
   overflow: hidden;
   text-overflow: ellipsis;
+  color: rgba(244, 239, 231, 0.72);
+}
+
+.configLineOn .cfgCode {
+  color: #FFF7ED;
+}
+
+.cfgIndent {
+  white-space: pre;
 }
 
 .cfgKey {
   color: #B8A9FF;
 }
 
+.cfgKw {
+  color: #FF8A5E;
+}
+
 .cfgMuted {
-  color: #8B84A6;
+  color: #817E96;
 }
 
 .cfgStr {
   color: #FFB07C;
 }
 
+.cfgCaret {
+  display: inline-block;
+  width: 0.38rem;
+  height: 0.86em;
+  margin-left: 0.12rem;
+  vertical-align: -0.08em;
+  background: #FF6B3D;
+  box-shadow: 0 0 9px rgba(255, 107, 61, 0.8);
+  animation: chCaret 1.15s steps(2, jump-none) infinite;
+}
+
+.configFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.5rem 0.95rem 0.56rem;
+  border-top: 1px solid rgba(244, 239, 231, 0.08);
+  background: rgba(11, 13, 31, 0.42);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 239, 231, 0.45);
+}
+
+.configOk {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: rgba(255, 176, 124, 0.88);
+}
+
+.configOk i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #FFB07C;
+  box-shadow: 0 0 8px rgba(255, 107, 61, 0.75);
+}
+
+.configMeta {
+  white-space: nowrap;
+}
+
 /* ------------------------------------------------------------------ */
 /* Motion                                                               */
 /* ------------------------------------------------------------------ */
+
+@keyframes chPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
 
 @keyframes chCaret {
   0%, 100% { opacity: 1; }
@@ -599,26 +928,47 @@
     bottom: -1.1rem;
   }
 
-  .pipeline {
-    gap: 0.35rem;
-    flex-wrap: nowrap;
+  .pipeConsole,
+  .configPanel {
+    max-width: 100%;
+    margin-top: 1rem;
+  }
+
+  .pipeRail {
+    gap: 0.25rem;
+    padding: 0.8rem 0.7rem;
   }
 
   .pipeNode {
-    padding: 0.34rem 0.56rem;
-    font-size: 0.64rem;
-    letter-spacing: 0.01em;
-    white-space: nowrap;
+    padding: 0.48rem 0.42rem;
+  }
+
+  .pipeName {
+    font-size: 0.66rem;
+  }
+
+  .pipeMeta {
+    font-size: 0.46rem;
   }
 
   .pipeTrack {
-    flex: 0 1 22px;
-    min-width: 12px;
-    width: 22px;
+    flex: 0 0 14px;
   }
 
-  .config {
-    gap: 0.6rem;
+  .pipeStream {
+    padding: 0.6rem 0.75rem 0.7rem;
+    font-size: 0.58rem;
+  }
+
+  .configCode {
+    padding: 0.62rem 0.6rem 0.58rem;
+    font-size: 0.62rem;
+  }
+
+  .configBar,
+  .configFoot {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
   }
 }
 
@@ -644,7 +994,10 @@
   }
 
   .terminalCursor,
-  .pipeDot {
+  .pipeDot,
+  .pipeLive i,
+  .streamPulse,
+  .cfgCaret {
     animation: none !important;
   }
 }

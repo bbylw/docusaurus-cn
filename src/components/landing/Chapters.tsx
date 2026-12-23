@@ -127,16 +127,63 @@ export default function Chapters(): ReactNode {
             <span className={styles.bigNum} aria-hidden="true">
               03
             </span>
-            <div className={styles.pipeline}>
-              <span className={styles.pipeNode}>plugin</span>
-              <span className={styles.pipeTrack} aria-hidden="true">
-                <i className={styles.pipeDot} />
-              </span>
-              <span className={styles.pipeNode}>content</span>
-              <span className={styles.pipeTrack} aria-hidden="true">
-                <i className={styles.pipeDot} />
-              </span>
-              <span className={`${styles.pipeNode} ${styles.pipeNodeOn}`}>theme</span>
+            <div className={styles.pipeConsole}>
+              <div className={styles.pipeBar}>
+                <span className={styles.pipeDots} aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span className={styles.pipeFile}>pipeline / site</span>
+                <span className={styles.pipeLive}>
+                  <i aria-hidden="true" />
+                  live
+                </span>
+              </div>
+              <div className={styles.pipeRail}>
+                <div className={styles.pipeNode}>
+                  <span className={styles.pipeTag}>01</span>
+                  <span className={styles.pipeName}>plugin</span>
+                  <span className={styles.pipeMeta}>loadSite</span>
+                </div>
+                <span className={styles.pipeTrack} aria-hidden="true">
+                  <i className={styles.pipeDot} />
+                </span>
+                <div className={styles.pipeNode}>
+                  <span className={styles.pipeTag}>02</span>
+                  <span className={styles.pipeName}>content</span>
+                  <span className={styles.pipeMeta}>loadContent</span>
+                </div>
+                <span className={styles.pipeTrack} aria-hidden="true">
+                  <i className={styles.pipeDot} />
+                </span>
+                <div className={`${styles.pipeNode} ${styles.pipeNodeOn}`}>
+                  <span className={styles.pipeTag}>03</span>
+                  <span className={styles.pipeName}>theme</span>
+                  <span className={styles.pipeMeta}>applyTheme</span>
+                </div>
+              </div>
+              <div className={styles.pipeStream}>
+                <span className={styles.streamLine}>
+                  <i className={styles.streamPrompt}>$</i>
+                  <span>docusaurus build</span>
+                </span>
+                <span className={styles.streamLine}>
+                  <i className={styles.streamOk} aria-hidden="true" />
+                  <span>plugin-content-docs</span>
+                  <em>ready</em>
+                </span>
+                <span className={styles.streamLine}>
+                  <i className={styles.streamOk} aria-hidden="true" />
+                  <span>theme-classic</span>
+                  <em>ready</em>
+                </span>
+                <span className={styles.streamLine}>
+                  <i className={styles.streamPulse} aria-hidden="true" />
+                  <span>emitting static output</span>
+                  <em className={styles.streamHot}>live</em>
+                </span>
+              </div>
             </div>
           </ChapterShell>
 
@@ -151,18 +198,92 @@ export default function Chapters(): ReactNode {
             <span className={styles.bigNum} aria-hidden="true">
               04
             </span>
-            <div className={styles.config}>
-              <div className={styles.configLine}>
-                <span className={styles.cfgKey}>title</span>
-                <span className={styles.cfgMuted}>:</span> <span className={styles.cfgStr}>'Lumen'</span>
+            <div className={styles.configPanel}>
+              <div className={styles.configBar}>
+                <span className={styles.configDots} aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span className={styles.configFile}>docusaurus.config.ts</span>
+                <span className={styles.configState}>
+                  <i aria-hidden="true" />
+                  valid
+                </span>
               </div>
-              <div className={styles.configLine}>
-                <span className={styles.cfgKey}>url</span>
-                <span className={styles.cfgMuted}>:</span> <span className={styles.cfgStr}>'https://docs.lumen'</span>
+              <div className={styles.configCode}>
+                <div className={styles.configLine}>
+                  <span className={styles.cfgNo}>1</span>
+                  <span className={styles.cfgCode}>
+                    <span className={styles.cfgKw}>export default</span>
+                    <span className={styles.cfgMuted}> {'{'}</span>
+                  </span>
+                </div>
+                <div className={styles.configLine}>
+                  <span className={styles.cfgNo}>2</span>
+                  <span className={styles.cfgCode}>
+                    <span className={styles.cfgIndent}>  </span>
+                    <span className={styles.cfgKey}>title</span>
+                    <span className={styles.cfgMuted}>:</span> <span className={styles.cfgStr}>'Lumen'</span>
+                    <span className={styles.cfgMuted}>,</span>
+                  </span>
+                </div>
+                <div className={styles.configLine}>
+                  <span className={styles.cfgNo}>3</span>
+                  <span className={styles.cfgCode}>
+                    <span className={styles.cfgIndent}>  </span>
+                    <span className={styles.cfgKey}>url</span>
+                    <span className={styles.cfgMuted}>:</span> <span className={styles.cfgStr}>'https://docs.lumen'</span>
+                    <span className={styles.cfgMuted}>,</span>
+                  </span>
+                </div>
+                <div className={`${styles.configLine} ${styles.configLineOn}`}>
+                  <span className={styles.cfgNo}>4</span>
+                  <span className={styles.cfgCode}>
+                    <span className={styles.cfgIndent}>  </span>
+                    <span className={styles.cfgKey}>baseUrl</span>
+                    <span className={styles.cfgMuted}>:</span> <span className={styles.cfgStr}>'/'</span>
+                    <span className={styles.cfgMuted}>,</span>
+                    <i className={styles.cfgCaret} aria-hidden="true" />
+                  </span>
+                </div>
+                <div className={styles.configLine}>
+                  <span className={styles.cfgNo}>5</span>
+                  <span className={styles.cfgCode}>
+                    <span className={styles.cfgIndent}>  </span>
+                    <span className={styles.cfgKey}>themeConfig</span>
+                    <span className={styles.cfgMuted}>: {'{'}</span>
+                  </span>
+                </div>
+                <div className={styles.configLine}>
+                  <span className={styles.cfgNo}>6</span>
+                  <span className={styles.cfgCode}>
+                    <span className={styles.cfgIndent}>    </span>
+                    <span className={styles.cfgKey}>colorMode</span>
+                    <span className={styles.cfgMuted}>:</span> <span className={styles.cfgStr}>'dark'</span>
+                    <span className={styles.cfgMuted}>,</span>
+                  </span>
+                </div>
+                <div className={styles.configLine}>
+                  <span className={styles.cfgNo}>7</span>
+                  <span className={styles.cfgCode}>
+                    <span className={styles.cfgIndent}>  </span>
+                    <span className={styles.cfgMuted}>{'},'}</span>
+                  </span>
+                </div>
+                <div className={styles.configLine}>
+                  <span className={styles.cfgNo}>8</span>
+                  <span className={styles.cfgCode}>
+                    <span className={styles.cfgMuted}>{'}'}</span>
+                  </span>
+                </div>
               </div>
-              <div className={styles.configLine}>
-                <span className={styles.cfgKey}>baseUrl</span>
-                <span className={styles.cfgMuted}>:</span> <span className={styles.cfgStr}>'/'</span>
+              <div className={styles.configFoot}>
+                <span className={styles.configOk}>
+                  <i aria-hidden="true" />
+                  schema ok
+                </span>
+                <span className={styles.configMeta}>6 keys · 0 errors</span>
               </div>
             </div>
           </ChapterShell>

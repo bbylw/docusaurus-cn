@@ -846,6 +846,41 @@
   animation: compilerSheen 0.95s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.runButton[data-complete='true'] {
+  background: linear-gradient(110deg, #ffd0a6 0%, #ffb07c 20%, #ff6b3d 72%, #ffb07c 100%);
+}
+
+.doneChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffd0a6;
+  background: rgba(255, 176, 124, 0.09);
+  border: 1px solid rgba(255, 176, 124, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 22px rgba(255, 107, 61, 0.12);
+  animation: compilerDoneIn 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.doneChip em {
+  font-style: normal;
+  color: rgba(244, 239, 231, 0.58);
+  letter-spacing: 0.06em;
+}
+
+.doneDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff6b3d;
+  box-shadow: 0 0 10px rgba(255, 107, 61, 0.9);
+}
+
 .note {
   flex: 1 1 260px;
   margin: 0;
@@ -933,6 +968,12 @@
     width: 100%;
   }
 
+  .doneChip {
+    justify-content: center;
+    flex-wrap: wrap;
+    row-gap: 0.15rem;
+  }
+
   .note {
     flex: none;
   }
@@ -964,6 +1005,11 @@
   }
 }
 
+@keyframes compilerDoneIn {
+  from { opacity: 0; transform: translateY(6px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 @keyframes compilerSheen {
   from {
     transform: translateX(-130%);
@@ -981,6 +1027,10 @@
 
   .runSheen {
     display: none;
+  }
+
+  .doneChip {
+    animation: none !important;
   }
 
   .tab,

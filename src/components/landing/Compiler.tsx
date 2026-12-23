@@ -602,11 +602,19 @@ export default function Compiler(): ReactNode {
             <button
               type="button"
               className={styles.runButton}
+              data-complete={isLive && !running ? 'true' : 'false'}
               onClick={runBuild}
               disabled={running}>
               <span className={styles.runSheen} aria-hidden="true" />
-              {running ? 'COMPILING…' : 'RUN BUILD'}
+              {running ? 'COMPILING…' : isLive ? 'REBUILD' : 'RUN BUILD'}
             </button>
+            {isLive && !running && (
+              <span className={styles.doneChip} role="status">
+                <i className={styles.doneDot} aria-hidden="true" />
+                <span>BUILD COMPLETE</span>
+                <em>6 / 6 MODULES</em>
+              </span>
+            )}
             <p className={styles.note}>{stage.note}</p>
           </div>
 
