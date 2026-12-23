@@ -37,49 +37,173 @@ const PRINCIPLES = [
   },
 ];
 
-function setCardGlow(event: PointerEvent<HTMLElement>) {
-  if (event.pointerType !== 'mouse') return;
-  const el = event.currentTarget;
-  const rect = el.getBoundingClientRect();
-  const gx = ((event.clientX - rect.left) / Math.max(1, rect.width)) * 100;
-  const gy = ((event.clientY - rect.top) / Math.max(1, rect.height)) * 100;
-  el.style.setProperty('--gx', `${gx.toFixed(1)}%`);
-  el.style.setProperty('--gy', `${gy.toFixed(1)}%`);
+function PrincipleCard({
+  no,
+  tag,
+  title,
+  body,
+}: {
+  no: string;
+  tag: string;
+  title: string;
+  body: string;
+}): ReactNode {
+  const sheenRef = useRef<HTMLSpanElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
+  const rafRef = useRef(0);
+  const posRef = useRef({x: 0, y: 0});
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const onEnter = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== 'mouse') return;
+    rectRef.current = event.currentTarget.getBoundingClientRect();
+  };
+
+  const onMove = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== 'mouse') return;
+    const rect = rectRef.current ?? event.currentTarget.getBoundingClientRect();
+    rectRef.current = rect;
+    posRef.current.x = event.clientX - rect.left;
+    posRef.current.y = event.clientY - rect.top;
+    if (!rafRef.current) {
+      rafRef.current = window.requestAnimationFrame(() => {
+        rafRef.current = 0;
+        const sheen = sheenRef.current;
+        if (sheen) {
+          sheen.style.transform = `translate3d(${posRef.current.x.toFixed(1)}px, ${posRef.current.y.toFixed(1)}px, 0)`;
+        }
+      });
+    }
+  };
+
+  const onLeave = () => {
+    rectRef.current = null;
+  };
+
+  return (
+    <article
+      className={styles.principle}
+      onPointerEnter={onEnter}
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}>
+      <span ref={sheenRef} className={styles.principleSheen} aria-hidden="true" />
+      <div className={styles.principleMeta}>
+        <span className={styles.principleNo}>{no}</span>
+        <span className={styles.principleTag}>{tag}</span>
+      </div>
+      <h3 className={styles.principleTitle}>{title}</h3>
+      <p className={styles.principleBody}>{body}</p>
+    </article>
+  );
 }
 
 export default function Manifesto(): ReactNode {
   const sectionRef = useRef<HTMLElement>(null);
+  const statementRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
+    const section = sectionRef.current;
+    const statement = statementRef.current;
+    if (!section || !statement) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
-      el.style.setProperty('--p', '1');
+      statement.style.setProperty('--p', '1');
       return;
     }
 
     let raf = 0;
-    const update = () => {
-      raf = 0;
-      const rect = el.getBoundingClientRect();
+    let lastTime = 0;
+    let currentP = 0;
+    let targetP = 0;
+    let lastWritten = -1;
+    let listening = false;
+
+    const computeTarget = () => {
+      const rect = section.getBoundingClientRect();
       const viewport = window.innerHeight;
       const start = viewport * 0.9;
       const end = viewport * 0.24;
       const raw = (start - rect.top) / Math.max(1, start - end);
-      const progress = Math.max(0, Math.min(1, raw));
-      el.style.setProperty('--p', progress.toFixed(4));
-    };
-    const onScroll = () => {
-      if (!raf) raf = window.requestAnimationFrame(update);
+      targetP = Math.max(0, Math.min(1, raw));
     };
 
-    update();
-    window.addEventListener('scroll', onScroll, {passive: true});
-    window.addEventListener('resize', onScroll);
-    return () => {
+    const tick = (now: number) => {
+      raf = 0;
+      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 1 / 60;
+      lastTime = now;
+      const factor = 1 - Math.exp(-dt * 12);
+      currentP += (targetP - currentP) * factor;
+      if (Math.abs(targetP - currentP) < 0.002) {
+        currentP = targetP;
+      }
+      if (Math.abs(currentP - lastWritten) >= 0.002) {
+        lastWritten = currentP;
+        statement.style.setProperty('--p', currentP.toFixed(4));
+      }
+      if (Math.abs(targetP - currentP) >= 0.002) {
+        raf = window.requestAnimationFrame(tick);
+      } else {
+        lastTime = 0;
+      }
+    };
+
+    const schedule = () => {
+      if (!raf) {
+        lastTime = 0;
+        raf = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const onScroll = () => {
+      computeTarget();
+      schedule();
+    };
+
+    const attach = () => {
+      if (listening) return;
+      listening = true;
+      window.addEventListener('scroll', onScroll, {passive: true});
+      window.addEventListener('resize', onScroll);
+      onScroll();
+    };
+
+    const detach = () => {
+      if (!listening) return;
+      listening = false;
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+    };
+
+    computeTarget();
+    currentP = targetP;
+    lastWritten = currentP;
+    statement.style.setProperty('--p', currentP.toFixed(4));
+
+    if (typeof IntersectionObserver === 'undefined') {
+      attach();
+      return () => {
+        detach();
+        window.cancelAnimationFrame(raf);
+      };
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) attach();
+        else detach();
+      },
+      {rootMargin: '160px 0px', threshold: 0.01},
+    );
+    observer.observe(section);
+
+    return () => {
+      observer.disconnect();
+      detach();
       window.cancelAnimationFrame(raf);
     };
   }, []);
@@ -107,7 +231,7 @@ export default function Manifesto(): ReactNode {
           </span>
         </div>
 
-        <h2 id="manifesto-title" className={styles.statement}>
+        <h2 ref={statementRef} id="manifesto-title" className={styles.statement}>
           {LINES.map((line, index) => (
             <span
               key={line.text}
@@ -131,15 +255,7 @@ export default function Manifesto(): ReactNode {
         <div className={styles.principles}>
           {PRINCIPLES.map((item, index) => (
             <Reveal key={item.no} delay={index * 70}>
-              <article className={styles.principle} onPointerMove={setCardGlow}>
-                <span className={styles.principleSheen} aria-hidden="true" />
-                <div className={styles.principleMeta}>
-                  <span className={styles.principleNo}>{item.no}</span>
-                  <span className={styles.principleTag}>{item.tag}</span>
-                </div>
-                <h3 className={styles.principleTitle}>{item.title}</h3>
-                <p className={styles.principleBody}>{item.body}</p>
-              </article>
+              <PrincipleCard {...item} />
             </Reveal>
           ))}
         </div>

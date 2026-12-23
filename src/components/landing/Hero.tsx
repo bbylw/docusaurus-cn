@@ -2,6 +2,7 @@ import {useEffect, useRef, useState, type KeyboardEvent, type ReactNode} from 'r
 import Link from '@docusaurus/Link';
 import clsx from 'clsx';
 import SilkBackdrop from '@site/src/components/visual/SilkBackdrop';
+import {useInView} from './useInView';
 import styles from './Hero.module.css';
 
 const CLI_CMD = 'npx create-docusaurus@latest my-website classic';
@@ -62,11 +63,15 @@ async function copyText(text: string): Promise<boolean> {
 
 export default function Hero(): ReactNode {
   const heroRef = useRef<HTMLElement>(null);
+  const auraRef = useRef<HTMLDivElement>(null);
+  const haloRef = useRef<HTMLDivElement>(null);
+  const chipRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const copyTimerRef = useRef<number | null>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
+  const inView = useInView(heroRef, {initial: true, rootMargin: '80px 0px'});
   const [tickerOn, setTickerOn] = useState(false);
   const [copied, setCopied] = useState(false);
   const [mode, setMode] = useState<PreviewMode>('source');
@@ -85,74 +90,124 @@ export default function Hero(): ReactNode {
     const hero = heroRef.current;
     const stage = stageRef.current;
     const card = cardRef.current;
-    if (!hero || !stage || !card) return;
+    const aura = auraRef.current;
+    const halo = haloRef.current;
+    const chip = chipRef.current;
+    if (!hero || !stage || !card || !inView) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fine = window.matchMedia('(pointer: fine)').matches;
     if (reduced || !fine) return;
 
     let frame = 0;
+    let lastTime = 0;
+    let heroRect: DOMRect | null = null;
+    let cardRect: DOMRect | null = null;
+    let rectDirty = true;
+
     let px = 0;
     let py = 0;
+    let tpx = 0;
+    let tpy = 0;
     let rx = 0;
     let ry = 0;
-    let dirtyHero = false;
-    let dirtyCard = false;
+    let trx = 0;
+    let tryY = 0;
 
-    const flush = () => {
+    const invalidateRects = () => {
+      rectDirty = true;
+    };
+
+    const ensureRects = () => {
+      if (!rectDirty) return;
+      rectDirty = false;
+      heroRect = hero.getBoundingClientRect();
+      cardRect = card.getBoundingClientRect();
+    };
+
+    const flush = (now: number) => {
       frame = 0;
-      if (dirtyHero) {
-        dirtyHero = false;
-        hero.style.setProperty('--mx', px.toFixed(3));
-        hero.style.setProperty('--my', py.toFixed(3));
+      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 1 / 60;
+      lastTime = now;
+      const factor = 1 - Math.exp(-dt * 10);
+
+      px += (tpx - px) * factor;
+      py += (tpy - py) * factor;
+      rx += (trx - rx) * factor;
+      ry += (tryY - ry) * factor;
+
+      if (aura) {
+        aura.style.transform = `translate3d(${(px * 20).toFixed(1)}px, ${(py * 14).toFixed(1)}px, 0)`;
       }
-      if (dirtyCard) {
-        dirtyCard = false;
-        card.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
-        card.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+      if (halo) {
+        halo.style.transform = `translate3d(${(px * 14).toFixed(1)}px, ${(py * 12).toFixed(1)}px, 0)`;
+      }
+      if (chip) {
+        chip.style.transform = `translate3d(${(-px * 8).toFixed(1)}px, ${(-py * 6).toFixed(1)}px, 0)`;
+      }
+      card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+
+      const settled =
+        Math.abs(tpx - px) < 0.002 &&
+        Math.abs(tpy - py) < 0.002 &&
+        Math.abs(trx - rx) < 0.02 &&
+        Math.abs(tryY - ry) < 0.02;
+
+      if (!settled) {
+        frame = window.requestAnimationFrame(flush);
+      } else {
+        lastTime = 0;
       }
     };
 
     const schedule = () => {
-      if (!frame) frame = window.requestAnimationFrame(flush);
+      if (!frame) {
+        lastTime = 0;
+        frame = window.requestAnimationFrame(flush);
+      }
     };
 
     const onMove = (event: PointerEvent) => {
-      const rect = hero.getBoundingClientRect();
-      const nx = (event.clientX - rect.left) / Math.max(1, rect.width);
-      const ny = (event.clientY - rect.top) / Math.max(1, rect.height);
-      px = Math.max(-1, Math.min(1, (nx - 0.5) * 2));
-      py = Math.max(-1, Math.min(1, (ny - 0.5) * 2));
-      dirtyHero = true;
+      if (event.pointerType === 'touch') return;
+      ensureRects();
+      if (!heroRect) return;
+      const nx = (event.clientX - heroRect.left) / Math.max(1, heroRect.width);
+      const ny = (event.clientY - heroRect.top) / Math.max(1, heroRect.height);
+      tpx = Math.max(-1, Math.min(1, (nx - 0.5) * 2));
+      tpy = Math.max(-1, Math.min(1, (ny - 0.5) * 2));
       schedule();
     };
 
     const onCardMove = (event: PointerEvent) => {
-      const rect = card.getBoundingClientRect();
-      const nx = (event.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
-      const ny = (event.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
-      ry = nx * 8;
-      rx = -ny * 7;
-      dirtyCard = true;
+      if (event.pointerType === 'touch') return;
+      ensureRects();
+      if (!cardRect) return;
+      const nx = (event.clientX - cardRect.left) / Math.max(1, cardRect.width) - 0.5;
+      const ny = (event.clientY - cardRect.top) / Math.max(1, cardRect.height) - 0.5;
+      tryY = nx * 8;
+      trx = -ny * 7;
       schedule();
     };
 
     const onCardLeave = () => {
-      ry = 0;
-      rx = 0;
-      dirtyCard = true;
+      tryY = 0;
+      trx = 0;
       schedule();
     };
 
+    window.addEventListener('resize', invalidateRects, {passive: true});
+    window.addEventListener('scroll', invalidateRects, {passive: true});
     hero.addEventListener('pointermove', onMove, {passive: true});
     stage.addEventListener('pointermove', onCardMove, {passive: true});
     stage.addEventListener('pointerleave', onCardLeave);
     return () => {
+      window.removeEventListener('resize', invalidateRects);
+      window.removeEventListener('scroll', invalidateRects);
       hero.removeEventListener('pointermove', onMove);
       stage.removeEventListener('pointermove', onCardMove);
       stage.removeEventListener('pointerleave', onCardLeave);
       window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [inView]);
 
   const handleCopy = async () => {
     const ok = await copyText(CLI_CMD);
@@ -186,12 +241,12 @@ export default function Hero(): ReactNode {
     <section
       id="hero"
       ref={heroRef}
+      data-in-view={inView ? 'true' : 'false'}
       className={styles.hero}
       aria-labelledby="lumen-hero-title">
       <SilkBackdrop variant="hero" seed={0.35} />
       <div className={styles.veil} aria-hidden="true" />
-      <div className={styles.grain} aria-hidden="true" />
-      <div className={styles.aura} aria-hidden="true" />
+      <div ref={auraRef} className={styles.aura} aria-hidden="true" />
 
       <div className={styles.inner}>
         <div className={styles.copy}>
@@ -311,7 +366,7 @@ export default function Hero(): ReactNode {
         </div>
 
         <div ref={stageRef} className={styles.stage}>
-          <div className={styles.cardHalo} aria-hidden="true" />
+          <div ref={haloRef} className={styles.cardHalo} aria-hidden="true" />
           <div className={styles.cardFloater}>
             <div ref={cardRef} className={styles.docCard}>
               <div className={styles.cardEdge} aria-hidden="true" />
@@ -464,9 +519,11 @@ export default function Hero(): ReactNode {
             </div>
           </div>
 
-          <div className={styles.floatChip} aria-hidden="true">
-            <span className={styles.floatChipNum}>v3.10.2</span>
-            <span className={styles.floatChipText}>SSG + SPA</span>
+          <div ref={chipRef} className={styles.floatChipWrap} aria-hidden="true">
+            <div className={styles.floatChip}>
+              <span className={styles.floatChipNum}>v3.10.2</span>
+              <span className={styles.floatChipText}>SSG + SPA</span>
+            </div>
           </div>
         </div>
       </div>

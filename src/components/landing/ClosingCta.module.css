@@ -1,5 +1,6 @@
 .section {
   position: relative;
+  contain: layout style paint;
   background: linear-gradient(180deg, #060810 0%, #05070e 55%, #060810 100%);
   padding: clamp(3.5rem, 6.5vw, 5.5rem) 0;
 }
@@ -42,16 +43,6 @@
       transparent 66%,
       rgba(6, 8, 16, 0.64) 100%
     );
-}
-
-.grain {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0.14;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
 }
 
 .content {
@@ -157,20 +148,19 @@
   letter-spacing: 0.025em;
   background: linear-gradient(110deg, #ffd4b0 0%, #ffb27d 28%, #ff6b3d 85%);
   box-shadow: 0 14px 40px rgba(255, 107, 61, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.58);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .primary:hover {
   color: #190c07;
-  transform: translateY(-2px);
-  box-shadow: 0 18px 50px rgba(255, 107, 61, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.68);
+  transform: translate3d(0, -2px, 0);
 }
 
 .primarySheen {
   position: absolute;
   inset: 0;
   background: linear-gradient(112deg, transparent 28%, rgba(255, 255, 255, 0.54) 48%, transparent 66%);
-  transform: translateX(-130%);
+  transform: translate3d(-130%, 0, 0);
   pointer-events: none;
 }
 
@@ -188,18 +178,16 @@
   color: #f4efe7;
   font-size: 0.96rem;
   font-weight: 500;
-  background: rgba(244, 239, 231, 0.07);
+  background: rgba(12, 16, 30, 0.78);
   border: 1px solid rgba(244, 239, 231, 0.24);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, background 0.28s ease;
 }
 
 .secondary:hover {
   color: #f4efe7;
-  transform: translateY(-2px);
+  transform: translate3d(0, -2px, 0);
   border-color: rgba(255, 178, 125, 0.55);
-  background: rgba(244, 239, 231, 0.13);
+  background: rgba(20, 26, 44, 0.9);
 }
 
 .github {

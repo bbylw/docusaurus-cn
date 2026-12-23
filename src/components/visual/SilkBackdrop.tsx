@@ -17,10 +17,10 @@ void main() {
 
 /*
  * Luminous silk: a low-cost WebGL field of wide satin bands.
- * Night indigo, persimmon / apricot / iris sheen, soft folds and grain.
+ * Obsidian-midnight, persimmon / apricot / moonlit slate-steel sheen and grain.
  */
 const FRAGMENT_SHADER = `
-precision highp float;
+precision mediump float;
 uniform vec2 R;
 uniform float T;
 uniform float S;
@@ -78,7 +78,10 @@ void main() {
   float body = smoothstep(-0.95, 0.85, band);
   float ribbon = smoothstep(0.04, 1.0, body);
 
-  float sheen = pow(max(0.0, 1.0 - abs(band)), 9.0);
+  float s = max(0.0, 1.0 - abs(band));
+  float s2 = s * s;
+  float s4 = s2 * s2;
+  float sheen = s4 * s4 * s;
   float shade = 0.55 + 0.45 * sin(phase + 1.2);
 
   vec3 base = vec3(0.014, 0.018, 0.036);
@@ -94,7 +97,11 @@ void main() {
   vec3 col = base + c1 * ribbon * (0.34 + 0.66 * shade);
   col += mix(apricot, ivory, 0.50) * sheen * 0.76;
 
-  float line2 = pow(max(0.0, 1.0 - abs(sin(phase * 0.5 + 0.8))), 27.0);
+  float l = max(0.0, 1.0 - abs(sin(phase * 0.5 + 0.8)));
+  float l2 = l * l;
+  float l4 = l2 * l2;
+  float l9 = l4 * l4 * l;
+  float line2 = l9 * l9 * l9;
   col += steel * line2 * ribbon * 0.24;
   col += steel * 0.07 * ribbon * (1.0 - body);
 
@@ -133,6 +140,16 @@ export default function SilkBackdrop({
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
+  const [fallbackHidden, setFallbackHidden] = useState(false);
+
+  useEffect(() => {
+    if (!ready) {
+      setFallbackHidden(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setFallbackHidden(true), 900);
+    return () => window.clearTimeout(timer);
+  }, [ready]);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -187,9 +204,12 @@ export default function SilkBackdrop({
     gl.uniform1f(uSeed, seed);
     gl.uniform1f(uVariant, isCta);
 
+    const finePointer = window.matchMedia('(pointer: fine)').matches;
+    const initRect = host.getBoundingClientRect();
+    let visible = initRect.bottom > -120 && initRect.top < window.innerHeight + 120;
     let raf = 0;
     let running = false;
-    let visible = true;
+    let pointerAttached = false;
     let activeTime = 0;
     let lastFrame = 0;
     let pointerTargetX = 0;
@@ -197,14 +217,33 @@ export default function SilkBackdrop({
     let pointerX = 0;
     let pointerY = 0;
 
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') return;
+      pointerTargetX = (event.clientX / window.innerWidth - 0.5) * 2;
+      pointerTargetY = (event.clientY / window.innerHeight - 0.5) * -2;
+    };
+
+    const attachPointer = () => {
+      if (!finePointer || reduced || pointerAttached) return;
+      pointerAttached = true;
+      window.addEventListener('pointermove', onPointerMove, {passive: true});
+    };
+
+    const detachPointer = () => {
+      if (!pointerAttached) return;
+      pointerAttached = false;
+      window.removeEventListener('pointermove', onPointerMove);
+    };
+
     const resize = () => {
       const rect = host.getBoundingClientRect();
       const width = Math.max(1, Math.round(rect.width));
       const height = Math.max(1, Math.round(rect.height));
-      const cap = width < 720 ? 1.25 : 1.5;
-      const dpr = Math.min(window.devicePixelRatio || 1, cap);
-      const nextW = Math.round(width * dpr);
-      const nextH = Math.round(height * dpr);
+      const rawScale = Math.min(window.devicePixelRatio || 1, 0.85);
+      const targetW = Math.min(960, Math.max(1, Math.round(width * rawScale)));
+      const scale = targetW / width;
+      const nextW = targetW;
+      const nextH = Math.max(1, Math.round(height * scale));
       if (canvas.width !== nextW || canvas.height !== nextH) {
         canvas.width = nextW;
         canvas.height = nextH;
@@ -229,8 +268,9 @@ export default function SilkBackdrop({
       const delta = Math.min(50, lastFrame ? now - lastFrame : 16.67);
       lastFrame = now;
       activeTime += delta / 1000;
-      pointerX += (pointerTargetX - pointerX) * 0.045;
-      pointerY += (pointerTargetY - pointerY) * 0.045;
+      const k = 1 - Math.exp(-delta * 0.0032);
+      pointerX += (pointerTargetX - pointerX) * k;
+      pointerY += (pointerTargetY - pointerY) * k;
       draw();
       raf = window.requestAnimationFrame(tick);
     };
@@ -239,43 +279,39 @@ export default function SilkBackdrop({
       if (running || reduced || !visible || document.hidden) return;
       running = true;
       lastFrame = 0;
+      attachPointer();
       raf = window.requestAnimationFrame(tick);
     };
 
     const stop = () => {
       running = false;
+      detachPointer();
       window.cancelAnimationFrame(raf);
-    };
-
-    const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType === 'touch') return;
-      pointerTargetX = (event.clientX / window.innerWidth - 0.5) * 2;
-      pointerTargetY = (event.clientY / window.innerHeight - 0.5) * -2;
     };
 
     resize();
     if (reduced) {
-      activeTime = 25; // t ~= 2.0 in shader time
+      activeTime = 25;
       draw();
     } else {
-      // Draw the first frame immediately so the backdrop never pops in empty.
+      // Render first frame right away so backdrop is populated when scrolled into view.
       draw();
-      start();
+      if (visible) start();
     }
 
     const resizeObserver = new ResizeObserver(() => {
       resize();
-      if (reduced) draw();
+      if (reduced || !running) draw();
     });
     resizeObserver.observe(host);
 
     const intersectionObserver = new IntersectionObserver(
       (entries) => {
-        visible = entries[0]?.isIntersecting ?? true;
+        visible = entries[0]?.isIntersecting ?? false;
         if (visible) start();
         else stop();
       },
-      {threshold: 0.01},
+      {rootMargin: '120px 0px', threshold: 0.01},
     );
     intersectionObserver.observe(host);
 
@@ -285,19 +321,14 @@ export default function SilkBackdrop({
     };
     document.addEventListener('visibilitychange', onVisibility);
 
-    const finePointer = window.matchMedia('(pointer: fine)').matches;
-    if (finePointer && !reduced) {
-      window.addEventListener('pointermove', onPointerMove, {passive: true});
-    }
-
     const onContextLost = (event: Event) => {
       event.preventDefault();
       stop();
+      markedReady = false;
       canvas.dataset.failed = 'true';
       setReady(false);
     };
     const onContextRestored = () => {
-      // Keep the graceful CSS fallback visible rather than wiping user scroll/state via reload.
       markedReady = false;
       canvas.dataset.failed = 'true';
       setReady(false);
@@ -310,7 +341,6 @@ export default function SilkBackdrop({
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
-      window.removeEventListener('pointermove', onPointerMove);
       canvas.removeEventListener('webglcontextlost', onContextLost);
       canvas.removeEventListener('webglcontextrestored', onContextRestored);
       gl.deleteBuffer(buffer);
@@ -318,18 +348,24 @@ export default function SilkBackdrop({
       gl.deleteShader(vs);
       gl.deleteShader(fs);
     };
-    // The shader mounts once per variant; seed changes remount through key if needed.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [variant, seed]);
 
   return (
     <div
       ref={hostRef}
       aria-hidden="true"
-      className={clsx(styles.root, variant === 'cta' && styles.cta, className)}>
+      className={clsx(
+        styles.root,
+        variant === 'cta' && styles.cta,
+        fallbackHidden && styles.rootReady,
+        className,
+      )}>
       <div className={styles.fallback} />
       <canvas
         ref={canvasRef}
+        onTransitionEnd={() => {
+          if (ready) setFallbackHidden(true);
+        }}
         className={clsx(styles.canvas, ready && styles.canvasReady)}
       />
     </div>

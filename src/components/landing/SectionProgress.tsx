@@ -26,24 +26,49 @@ export default function SectionProgress(): ReactNode {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!bar || reduced) return;
 
+    let maxScroll = 1;
+    let lastProgress = -1;
     let raf = 0;
+
+    const measure = () => {
+      maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    };
+
     const update = () => {
       raf = 0;
-      const doc = document.documentElement;
-      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
-      const progress = Math.max(0, Math.min(1, window.scrollY / max));
+      const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      if (Math.abs(progress - lastProgress) < 0.0005) return;
+      lastProgress = progress;
       bar.style.transform = `scaleX(${progress.toFixed(4)})`;
     };
+
     const onScroll = () => {
       if (!raf) raf = window.requestAnimationFrame(update);
     };
 
+    const onResize = () => {
+      measure();
+      onScroll();
+    };
+
+    measure();
     update();
+
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            measure();
+            onScroll();
+          })
+        : null;
+    resizeObserver?.observe(document.documentElement);
+
     window.addEventListener('scroll', onScroll, {passive: true});
-    window.addEventListener('resize', onScroll);
+    window.addEventListener('resize', onResize);
     return () => {
+      resizeObserver?.disconnect();
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('resize', onResize);
       window.cancelAnimationFrame(raf);
     };
   }, []);
@@ -93,7 +118,9 @@ export default function SectionProgress(): ReactNode {
         <div ref={barRef} className={styles.progressFill} />
       </div>
 
-      <nav className={styles.rail} aria-label="页面章节导航">
+      <nav
+        className={clsx(styles.rail, activeId === 'capabilities' && styles.railLight)}
+        aria-label="页面章节导航">
         <ol className={styles.list}>
           {CHAPTERS.map((chapter) => {
             const isActive = activeId === chapter.id;

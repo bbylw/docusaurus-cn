@@ -1,48 +1,46 @@
 .section {
   position: relative;
   isolation: isolate;
+  contain: layout style paint;
   overflow: hidden;
   padding: clamp(6rem, 10vw, 9.25rem) 0 clamp(5.5rem, 9.5vw, 8.5rem);
   background:
     radial-gradient(66% 48% at 50% 0%, rgba(116, 152, 204, 0.08), transparent 70%),
     #060810;
   color: #f4efe7;
-  --p: 0;
 }
 
 .glowWarm {
   position: absolute;
   z-index: -1;
-  width: 680px;
-  height: 680px;
-  right: -12%;
-  top: 8%;
+  width: 720px;
+  height: 720px;
+  right: -14%;
+  top: 6%;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(255, 107, 61, 0.16),
-    rgba(255, 107, 61, 0.04) 44%,
-    transparent 68%
+    rgba(255, 107, 61, 0.13) 0%,
+    rgba(255, 107, 61, 0.04) 40%,
+    transparent 70%
   );
-  filter: blur(52px);
   pointer-events: none;
 }
 
 .glowSlate {
   position: absolute;
   z-index: -1;
-  width: 620px;
-  height: 620px;
-  left: -14%;
-  bottom: -10%;
+  width: 660px;
+  height: 660px;
+  left: -16%;
+  bottom: -12%;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(143, 170, 208, 0.13),
-    rgba(116, 152, 204, 0.03) 44%,
-    transparent 68%
+    rgba(143, 170, 208, 0.11) 0%,
+    rgba(116, 152, 204, 0.03) 42%,
+    transparent 70%
   );
-  filter: blur(56px);
   pointer-events: none;
 }
 
@@ -128,6 +126,7 @@
   line-height: 1.32;
   letter-spacing: -0.044em;
   color: #f4efe7;
+  --p: 0;
 }
 
 .line {
@@ -137,8 +136,7 @@
     calc(0.26 + (var(--p) * (var(--n) + 1) - var(--i)) * 0.78),
     1
   );
-  transform: translateX(calc((1 - var(--p)) * 10px));
-  transition: opacity 140ms linear, transform 180ms ease-out;
+  transform: translate3d(calc((1 - var(--p)) * 10px), 0, 0);
 }
 
 .lineEm {
@@ -193,32 +191,34 @@
 .principle {
   position: relative;
   isolation: isolate;
+  contain: layout paint;
   height: 100%;
   min-height: 218px;
   padding: 1.55rem 1.45rem 1.65rem;
   border-radius: 22px;
   overflow: hidden;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.016));
+  background: linear-gradient(160deg, rgba(20, 25, 42, 0.78), rgba(10, 13, 24, 0.86));
   border: 1px solid rgba(244, 239, 231, 0.1);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.34s ease;
-  --gx: 50%;
-  --gy: 20%;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease;
 }
 
 .principleSheen {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 200px;
+  margin: -100px 0 0 -130px;
   z-index: -1;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  will-change: transform, opacity;
+  transition: opacity 0.28s ease;
   background: radial-gradient(
-    260px 200px at var(--gx) var(--gy),
-    rgba(255, 178, 125, 0.18),
-    rgba(143, 170, 208, 0.06) 55%,
+    ellipse at center,
+    rgba(255, 178, 125, 0.19) 0%,
+    rgba(143, 170, 208, 0.06) 52%,
     transparent 74%
   );
 }
@@ -236,13 +236,12 @@
   height: 1px;
   background: linear-gradient(90deg, rgba(255, 178, 125, 0.7), rgba(255, 107, 61, 0.25) 50%, transparent);
   opacity: 0.45;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.28s ease;
 }
 
 .principle:hover {
-  transform: translateY(-5px);
-  border-color: rgba(255, 178, 125, 0.34);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transform: translate3d(0, -5px, 0);
+  border-color: rgba(255, 178, 125, 0.36);
 }
 
 .principle:hover::before {
@@ -367,7 +366,6 @@
   .line {
     opacity: 1 !important;
     transform: none !important;
-    transition: none !important;
   }
 
   .principle,

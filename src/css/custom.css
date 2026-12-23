@@ -283,8 +283,8 @@ code {
   height: 4.5rem;
   padding: 0 clamp(1rem, 3vw, 2rem);
   background: var(--ifm-navbar-background-color);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  backdrop-filter: blur(12px) saturate(125%);
   border-bottom: 1px solid var(--line);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
 }

@@ -1,5 +1,6 @@
 import {useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode} from 'react';
 import clsx from 'clsx';
+import {useInView} from './useInView';
 import styles from './Compiler.module.css';
 
 type StageId = 'write' | 'compose' | 'ship';
@@ -239,6 +240,8 @@ const moduleClass: Record<ModuleId, string> = {
 };
 
 export default function Compiler(): ReactNode {
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useInView(sectionRef, {initial: false, rootMargin: '120px 0px'});
   const [stageIndex, setStageIndex] = useState(0);
   const [running, setRunning] = useState(false);
   const [builtThrough, setBuiltThrough] = useState(0);
@@ -330,19 +333,23 @@ export default function Compiler(): ReactNode {
   };
 
   const regionHandlers = (region: ModuleId) => ({
-    onMouseEnter: () => setHoverRegion(region),
-    onMouseLeave: () => setHoverRegion(null),
-    onFocus: () => setHoverRegion(region),
-    onBlur: () => setHoverRegion(null),
+    onMouseEnter: () => setHoverRegion((prev) => (prev === region ? prev : region)),
+    onMouseLeave: () => setHoverRegion((prev) => (prev === null ? prev : null)),
+    onFocus: () => setHoverRegion((prev) => (prev === region ? prev : region)),
+    onBlur: () => setHoverRegion((prev) => (prev === null ? prev : null)),
   });
 
   const regionActive = (region: ModuleId) => hoverRegion === region;
 
   return (
-    <section id="compiler" className={styles.section} aria-labelledby="compiler-title">
+    <section
+      ref={sectionRef}
+      data-in-view={inView ? 'true' : 'false'}
+      id="compiler"
+      className={styles.section}
+      aria-labelledby="compiler-title">
       <div className={styles.auraWarm} aria-hidden="true" />
       <div className={styles.auraSlate} aria-hidden="true" />
-      <div className={styles.grain} aria-hidden="true" />
 
       <div className={styles.inner}>
         <header className={styles.head}>

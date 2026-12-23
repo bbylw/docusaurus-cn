@@ -9,7 +9,6 @@ export default function ClosingCta(): ReactNode {
       <div className={styles.frame}>
         <SilkBackdrop variant="cta" seed={2.65} />
         <div className={styles.vignette} aria-hidden="true" />
-        <div className={styles.grain} aria-hidden="true" />
 
         <div className={styles.content}>
           <div className={styles.indexBar}>

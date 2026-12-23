@@ -6,25 +6,28 @@
   overflow-x: clip;
   --landing-max: 1320px;
   --landing-gutter: clamp(1.25rem, 5vw, 4.5rem);
-  --cx: 50vw;
-  --cy: 50vh;
-  --cursor-on: 0;
 }
 
 .cursorGlow {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 680px;
+  height: 680px;
+  margin-left: -340px;
+  margin-top: -340px;
   z-index: 40;
   pointer-events: none;
-  opacity: var(--cursor-on);
-  transition: opacity 0.5s ease;
+  opacity: 0;
+  will-change: transform, opacity;
+  contain: strict;
+  transition: opacity 0.4s ease;
   background: radial-gradient(
-    420px circle at var(--cx) var(--cy),
-    rgba(255, 134, 86, 0.085),
-    rgba(143, 170, 208, 0.045) 40%,
+    circle,
+    rgba(255, 134, 86, 0.095) 0%,
+    rgba(143, 170, 208, 0.045) 42%,
     transparent 70%
   );
-  mix-blend-mode: screen;
 }
 
 .band {

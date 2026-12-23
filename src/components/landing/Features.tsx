@@ -1,7 +1,8 @@
-import {useState, type PointerEvent, type ReactNode} from 'react';
+import {useEffect, useRef, useState, type PointerEvent, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import clsx from 'clsx';
 import Reveal from './Reveal';
+import {useInView} from './useInView';
 import styles from './Features.module.css';
 
 type VersionKey = 'v3.10' | 'v3.9' | 'v2.x';
@@ -116,16 +117,6 @@ const LOCALES: Record<
   },
 };
 
-function setPointerGlow(event: PointerEvent<HTMLElement>) {
-  if (event.pointerType !== 'mouse') return;
-  const el = event.currentTarget;
-  const rect = el.getBoundingClientRect();
-  const gx = ((event.clientX - rect.left) / Math.max(1, rect.width)) * 100;
-  const gy = ((event.clientY - rect.top) / Math.max(1, rect.height)) * 100;
-  el.style.setProperty('--gx', `${gx.toFixed(1)}%`);
-  el.style.setProperty('--gy', `${gy.toFixed(1)}%`);
-}
-
 function CardShell({
   children,
   variant,
@@ -135,12 +126,51 @@ function CardShell({
   variant: string;
   titleId: string;
 }): ReactNode {
+  const sheenRef = useRef<HTMLSpanElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
+  const rafRef = useRef(0);
+  const posRef = useRef({x: 0, y: 0});
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const onEnter = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== 'mouse') return;
+    rectRef.current = event.currentTarget.getBoundingClientRect();
+  };
+
+  const onMove = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== 'mouse') return;
+    const rect = rectRef.current ?? event.currentTarget.getBoundingClientRect();
+    rectRef.current = rect;
+    posRef.current.x = event.clientX - rect.left;
+    posRef.current.y = event.clientY - rect.top;
+    if (!rafRef.current) {
+      rafRef.current = window.requestAnimationFrame(() => {
+        rafRef.current = 0;
+        const sheen = sheenRef.current;
+        if (sheen) {
+          sheen.style.transform = `translate3d(${posRef.current.x.toFixed(1)}px, ${posRef.current.y.toFixed(1)}px, 0)`;
+        }
+      });
+    }
+  };
+
+  const onLeave = () => {
+    rectRef.current = null;
+  };
+
   return (
     <article
       className={clsx(styles.card, styles[variant])}
-      onPointerMove={setPointerGlow}
+      onPointerEnter={onEnter}
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
       aria-labelledby={titleId}>
-      <span className={styles.sheen} aria-hidden="true" />
+      <span ref={sheenRef} className={styles.sheen} aria-hidden="true" />
       {children}
     </article>
   );
@@ -196,6 +226,8 @@ function CardMeta({
 }
 
 export default function Features(): ReactNode {
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useInView(sectionRef, {initial: false, rootMargin: '120px 0px'});
   const [version, setVersion] = useState<VersionKey>('v3.10');
   const [mdxTab, setMdxTab] = useState<MdxTab>('mdx');
   const [lang, setLang] = useState<LangKey>('zh');
@@ -206,8 +238,11 @@ export default function Features(): ReactNode {
   const currentLocale = LOCALES[lang];
 
   return (
-    <section className={styles.section} aria-labelledby="features-title">
-      <div className={styles.grain} aria-hidden="true" />
+    <section
+      ref={sectionRef}
+      data-in-view={inView ? 'true' : 'false'}
+      className={styles.section}
+      aria-labelledby="features-title">
       <div className={styles.inner}>
         <header className={styles.header}>
           <div className={styles.indexBar}>

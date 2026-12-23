@@ -4,6 +4,7 @@
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+  contain: strict;
   background: #060810;
 }
 
@@ -16,7 +17,6 @@
     radial-gradient(52% 70% at 96% 78%, rgba(116, 152, 204, 0.44), transparent 66%),
     radial-gradient(60% 90% at 52% 52%, rgba(72, 100, 146, 0.22), transparent 70%),
     #060810;
-  filter: saturate(110%);
 }
 
 .fallback::before {
@@ -26,15 +26,14 @@
   background: conic-gradient(
     from 210deg at 60% 52%,
     transparent 0deg,
-    rgba(255, 178, 125, 0.28) 36deg,
-    rgba(255, 107, 61, 0.38) 78deg,
-    transparent 126deg,
-    rgba(116, 152, 204, 0.34) 196deg,
-    transparent 252deg,
-    rgba(255, 178, 125, 0.24) 330deg,
+    rgba(255, 178, 125, 0.16) 28deg,
+    rgba(255, 107, 61, 0.24) 76deg,
+    transparent 138deg,
+    rgba(116, 152, 204, 0.2) 198deg,
+    transparent 268deg,
+    rgba(255, 178, 125, 0.14) 330deg,
     transparent 360deg
   );
-  filter: blur(52px);
   opacity: 0.72;
   animation: silkDrift 30s ease-in-out infinite alternate;
 }
@@ -47,6 +46,14 @@
     #060810;
 }
 
+.rootReady .fallback {
+  display: none;
+}
+
+.rootReady .fallback::before {
+  animation: none;
+}
+
 .canvas {
   position: absolute;
   inset: 0;
@@ -54,7 +61,7 @@
   height: 100%;
   display: block;
   opacity: 0;
-  transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity;
 }
 

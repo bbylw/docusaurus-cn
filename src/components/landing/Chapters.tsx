@@ -1,6 +1,7 @@
-import {type ReactNode} from 'react';
+import {useRef, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import Reveal from './Reveal';
+import {useInView} from './useInView';
 import styles from './Chapters.module.css';
 
 function ChapterShell({
@@ -48,11 +49,17 @@ function ChapterShell({
 }
 
 export default function Chapters(): ReactNode {
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useInView(sectionRef, {initial: false, rootMargin: '120px 0px'});
+
   return (
-    <section className={styles.section} aria-labelledby="chapters-title">
+    <section
+      ref={sectionRef}
+      data-in-view={inView ? 'true' : 'false'}
+      className={styles.section}
+      aria-labelledby="chapters-title">
       <div className={styles.glowWarm} aria-hidden="true" />
       <div className={styles.glowSlate} aria-hidden="true" />
-      <div className={styles.grain} aria-hidden="true" />
 
       <div className={styles.inner}>
         <header className={styles.header}>
