@@ -6,6 +6,7 @@ import Features from '@site/src/components/landing/Features';
 import Compiler from '@site/src/components/landing/Compiler';
 import Chapters from '@site/src/components/landing/Chapters';
 import ClosingCta from '@site/src/components/landing/ClosingCta';
+import SectionProgress from '@site/src/components/landing/SectionProgress';
 import SiteFooter from '@site/src/components/landing/SiteFooter';
 import styles from './index.module.css';
 
@@ -58,9 +59,11 @@ export default function Home(): ReactNode {
   return (
     <Layout
       noFooter
+      wrapperClassName="lumen-landing-layout"
       title="Docusaurus 3.10.2 · 把文档写成杰作"
       description="Docusaurus 3.10.2 简体中文文档：把 Markdown 的从容、React 的自由与静态站点的速度，编进同一个节奏。">
       <main ref={pageRef} className={styles.page}>
+        <SectionProgress />
         <div className={styles.cursorGlow} aria-hidden="true" />
         <Hero />
         <Manifesto />

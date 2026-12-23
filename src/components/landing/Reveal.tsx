@@ -32,7 +32,7 @@ export default function Reveal({children, className, delay = 0}: RevealProps) {
           io.disconnect();
         }
       },
-      {threshold: 0.1},
+      {threshold: 0.06, rootMargin: '0px 0px -4% 0px'},
     );
     io.observe(el);
     return () => io.disconnect();

@@ -12,10 +12,12 @@ export default function ClosingCta(): ReactNode {
         <div className={styles.grain} aria-hidden="true" />
 
         <div className={styles.content}>
-          <span className={styles.eyebrow}>
-            <span className={styles.eyebrowSpark} aria-hidden="true" />
-            The next page is yours
-          </span>
+          <div className={styles.indexBar}>
+            <span className={styles.indexHair} aria-hidden="true" />
+            <span className={styles.indexCode}>06 / 启程</span>
+            <span className={styles.indexSep} aria-hidden="true">·</span>
+            <span className={styles.indexSub}>THE NEXT PAGE IS YOURS</span>
+          </div>
 
           <h2 id="closing-title" className={styles.title}>
             <span>让下一篇文档，</span>
@@ -35,13 +37,16 @@ export default function ClosingCta(): ReactNode {
               <span className={styles.primarySheen} aria-hidden="true" />
               <span>开始上手</span>
             </Link>
+            <Link to="/docs/api/docusaurus-config" className={styles.secondary}>
+              API 参考
+            </Link>
             <a
               href="https://github.com/meta/docusaurus"
               target="_blank"
               rel="noreferrer"
               className={styles.github}>
-              GitHub
-              <span className={styles.githubMark} aria-hidden="true" />
+              <span>GitHub</span>
+              <span className={styles.githubArrow} aria-hidden="true">↗</span>
             </a>
           </div>
 

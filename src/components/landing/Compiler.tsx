@@ -35,11 +35,11 @@ const stages: Stage[] = [
     file: 'introduction.mdx',
     lang: 'MDX',
     note: 'MDX 源码确定内容：标题、段落与代码块先在这里写定，文字保持轻盈。',
-    modules: ['body'],
+    modules: ['title', 'body', 'code'],
     source: [
       {region: 'body', tokens: [{text: '---', tone: 'muted'}]},
       {
-        region: 'body',
+        region: 'title',
         tokens: [
           {text: 'title', tone: 'keyword'},
           {text: ':', tone: 'muted'},
@@ -57,7 +57,7 @@ const stages: Stage[] = [
       {region: 'body', tokens: [{text: '---', tone: 'muted'}]},
       {region: 'body', tokens: [{text: '', tone: 'plain'}]},
       {
-        region: 'body',
+        region: 'title',
         tokens: [
           {text: '#', tone: 'tag'},
           {text: ' 安装与初始化', tone: 'heading'},
@@ -66,7 +66,7 @@ const stages: Stage[] = [
       {region: 'body', tokens: [{text: '用命令行创建第一个站点，目录结构遵循预设约定。', tone: 'plain'}]},
       {region: 'body', tokens: [{text: '', tone: 'plain'}]},
       {region: 'code', tokens: [{text: '```bash', tone: 'tag'}]},
-      {region: 'code', tokens: [{text: 'npm init docusaurus@latest my-site', tone: 'code'}]},
+      {region: 'code', tokens: [{text: 'npx create-docusaurus@latest my-site classic', tone: 'code'}]},
       {region: 'code', tokens: [{text: '```', tone: 'tag'}]},
       {region: 'body', tokens: [{text: ':::note', tone: 'tag'}]},
       {region: 'body', tokens: [{text: '内容留在 Markdown 与 MDX 中。', tone: 'plain'}]},
@@ -106,7 +106,7 @@ const stages: Stage[] = [
       },
       {region: 'body', tokens: [{text: '', tone: 'plain'}]},
       {
-        region: 'body',
+        region: 'title',
         tokens: [
           {text: 'export default function', tone: 'keyword'},
           {text: ' Page() {', tone: 'plain'},
@@ -177,7 +177,7 @@ const stages: Stage[] = [
         region: 'code',
         tokens: [
           {text: '  <pre>', tone: 'tag'},
-          {text: 'npm init docusaurus@latest my-site', tone: 'code'},
+          {text: 'npx create-docusaurus@latest my-site classic', tone: 'code'},
           {text: '</pre>', tone: 'tag'},
         ],
       },
@@ -194,7 +194,7 @@ const stages: Stage[] = [
         region: 'pager',
         tokens: [
           {text: '<footer class="pager">', tone: 'tag'},
-          {text: '上一篇 · 下一篇', tone: 'plain'},
+          {text: '介绍 · 配置站点', tone: 'plain'},
           {text: '</footer>', tone: 'tag'},
         ],
       },
@@ -212,7 +212,7 @@ const moduleOrder: ModuleId[] = ['sidebar', 'title', 'body', 'code', 'toc', 'pag
 
 const moduleLabel: Record<ModuleId, string> = {
   sidebar: 'Sidebar',
-  title: 'Hero / Title',
+  title: 'Title',
   body: 'Body',
   code: 'Code Block',
   toc: 'TOC',
@@ -241,7 +241,7 @@ const moduleClass: Record<ModuleId, string> = {
 export default function Compiler(): ReactNode {
   const [stageIndex, setStageIndex] = useState(0);
   const [running, setRunning] = useState(false);
-  const [builtThrough, setBuiltThrough] = useState(-1);
+  const [builtThrough, setBuiltThrough] = useState(0);
   const [hoverRegion, setHoverRegion] = useState<ModuleId | null>(null);
   const [elapsed, setElapsed] = useState('0.00s');
 
@@ -259,8 +259,8 @@ export default function Compiler(): ReactNode {
     : isLive
       ? 'BUILD / LIVE'
       : builtThrough >= 0
-        ? 'BUILD / STAGED'
-        : 'STAGE / READY';
+        ? `STAGE 0${builtThrough + 1} / ACTIVE`
+        : 'STAGE / QUEUED';
 
   const clearTimers = useCallback(() => {
     timers.current.forEach((timer) => window.clearTimeout(timer));
@@ -283,9 +283,9 @@ export default function Compiler(): ReactNode {
     const started = performance.now();
     intervalRef.current = window.setInterval(() => {
       setElapsed(`${((performance.now() - started) / 1000).toFixed(2)}s`);
-    }, 100);
+    }, 80);
 
-    const delays = [700, 1700, 2700];
+    const delays = [450, 1250, 2050];
     delays.forEach((delay, index) => {
       timers.current.push(
         window.setTimeout(() => {
@@ -305,17 +305,10 @@ export default function Compiler(): ReactNode {
   };
 
   const selectStage = (index: number) => {
-    const wasRunning = running;
     clearTimers();
     setRunning(false);
     setStageIndex(index);
-    setBuiltThrough((current) => {
-      if (current < 0) return wasRunning ? index : current;
-      return Math.max(current, index);
-    });
-    if (builtThrough < 0 && !wasRunning) {
-      setElapsed('0.00s');
-    }
+    setBuiltThrough(index);
   };
 
   const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -348,17 +341,19 @@ export default function Compiler(): ReactNode {
   return (
     <section id="compiler" className={styles.section} aria-labelledby="compiler-title">
       <div className={styles.auraWarm} aria-hidden="true" />
-      <div className={styles.auraViolet} aria-hidden="true" />
+      <div className={styles.auraSlate} aria-hidden="true" />
       <div className={styles.grain} aria-hidden="true" />
 
       <div className={styles.inner}>
         <header className={styles.head}>
-          <span className={styles.eyebrow}>
-            <span className={styles.eyebrowDot} aria-hidden="true" />
-            LIVE COMPILER
-          </span>
+          <div className={styles.indexBar}>
+            <span className={styles.indexHair} aria-hidden="true" />
+            <span className={styles.indexCode}>04 / 编译现场</span>
+            <span className={styles.indexSep} aria-hidden="true">·</span>
+            <span className={styles.indexSub}>LIVE COMPILER</span>
+          </div>
           <h2 id="compiler-title" className={styles.title}>
-            把源码，<span className={styles.titleGrad}>变成现场。</span>
+            把源码，<span className={styles.titleAccent}>变成现场。</span>
           </h2>
           <div className={styles.titleFoot}>
             <span className={styles.titleHair} aria-hidden="true" />
@@ -367,13 +362,13 @@ export default function Compiler(): ReactNode {
             </span>
           </div>
           <p className={styles.lede}>
-            从一段 MDX 到可部署的静态页面，编译台在同一现场里完成内容、组装与交付。切换阶段，观察六个模块被逐一点亮。
+            从一段 MDX 到可部署的静态页面，编译台在同一现场里完成内容、组装与交付。切换阶段或悬停源码行，观察对应模块被实时点亮。
           </p>
         </header>
 
         <div
           className={styles.workbench}
-          data-state={isIdle ? 'queued' : running ? 'running' : isLive ? 'live' : 'staged'}>
+          data-state={isIdle ? 'queued' : running ? 'running' : isLive ? 'live' : 'active'}>
           <div className={styles.halo} aria-hidden="true" />
           <div className={styles.edge} aria-hidden="true" />
 
@@ -391,6 +386,7 @@ export default function Compiler(): ReactNode {
               <span
                 className={styles.statusLight}
                 data-on={running || isLive}
+                data-stage={stage.id}
                 aria-hidden="true"
               />
               <span className={styles.statusText}>{statusText}</span>
@@ -427,6 +423,7 @@ export default function Compiler(): ReactNode {
             {stages.map((node, nodeIndex) => (
               <div key={node.id} className={styles.pipelineRow}>
                 <div
+                  data-tone={node.id}
                   className={clsx(
                     styles.pNode,
                     nodeIndex <= stageIndex && builtThrough >= 0 && styles.pNodeOn,
@@ -458,7 +455,9 @@ export default function Compiler(): ReactNode {
             <div className={styles.panel}>
               <div className={styles.panelHeader}>
                 <span className={styles.file}>{stage.file}</span>
-                <span className={styles.panelTag}>{stage.lang}</span>
+                <span className={styles.panelTag} data-tone={stage.id}>
+                  {stage.lang}
+                </span>
               </div>
               <ol className={styles.source}>
                 {stage.source.map((line, lineIndex) => (
@@ -488,51 +487,51 @@ export default function Compiler(): ReactNode {
             <div className={styles.panel}>
               <div className={styles.panelHeader}>
                 <span className={styles.file}>preview / page</span>
-                <span className={styles.panelTag}>
-                  {isIdle ? 'QUEUED' : isLive ? 'LIVE' : 'RUNNING'}
-                </span>
+                {hoverRegion ? (
+                  <span className={styles.linkedTag}>
+                    LINKED · {moduleLabel[hoverRegion].toUpperCase()}
+                  </span>
+                ) : (
+                  <span
+                    className={styles.panelTag}
+                    data-tone={isLive ? 'ship' : stage.id}>
+                    {isIdle ? 'QUEUED' : isLive ? 'LIVE' : 'ACTIVE'}
+                  </span>
+                )}
               </div>
-
-              {isIdle && (
-                <div className={styles.queueHint} role="note">
-                  <span className={styles.queueChip}>
-                    {running ? 'COMPILING' : 'READY'}
-                  </span>
-                  <span className={styles.queueText}>
-                    {running ? `${stageIndex + 1} / ${stages.length} STAGES` : '6 MODULES QUEUED'}
-                  </span>
-                </div>
-              )}
 
               <div className={styles.docFrame}>
                 <div className={styles.docSide}>
-                  {moduleOrder.map((moduleId) => {
-                    if (moduleId !== 'sidebar') return null;
-                    const isLit = builtModules.includes(moduleId);
-                    const isCurrent = isLit && stage.modules.includes(moduleId);
-                    return (
-                      <div
-                        key={moduleId}
-                        className={clsx(
-                          styles.module,
-                          moduleClass[moduleId],
-                          !isLit && styles.moduleQueued,
-                          isLit && styles.moduleLit,
-                          isCurrent && styles.moduleCurrent,
-                          regionActive(moduleId) && styles.moduleActive,
-                        )}
-                        tabIndex={0}
-                        data-region={moduleId}
-                        data-module-state={!isLit ? 'queued' : isCurrent ? 'current' : 'built'}
-                        {...regionHandlers(moduleId)}>
-                        <span className={styles.moduleLabel}>{moduleLabel[moduleId]}</span>
-                        <i className={styles.sideLine} />
-                        <i className={styles.sideLineActive} />
-                        <i className={styles.sideLine} />
-                        <i className={styles.sideLine} />
-                      </div>
-                    );
-                  })}
+                  {moduleOrder
+                    .filter((moduleId) => moduleId === 'sidebar')
+                    .map((moduleId) => {
+                      const isLit = builtModules.includes(moduleId);
+                      const isCurrent = isLit && stage.modules.includes(moduleId);
+                      return (
+                        <div
+                          key={moduleId}
+                          className={clsx(
+                            styles.module,
+                            moduleClass[moduleId],
+                            !isLit && styles.moduleQueued,
+                            isLit && styles.moduleLit,
+                            isCurrent && styles.moduleCurrent,
+                            regionActive(moduleId) && styles.moduleActive,
+                          )}
+                          tabIndex={0}
+                          data-region={moduleId}
+                          data-module-state={!isLit ? 'queued' : isCurrent ? 'current' : 'built'}
+                          {...regionHandlers(moduleId)}>
+                          <span className={styles.moduleLabel}>{moduleLabel[moduleId]}</span>
+                          <ul className={styles.miniNav}>
+                            <li>开始上手</li>
+                            <li className={styles.miniNavOn}>安装与初始化</li>
+                            <li>配置站点</li>
+                            <li>部署上线</li>
+                          </ul>
+                        </div>
+                      );
+                    })}
                 </div>
 
                 <div className={styles.docMain}>
@@ -557,37 +556,48 @@ export default function Compiler(): ReactNode {
                           data-module-state={!isLit ? 'queued' : isCurrent ? 'current' : 'built'}
                           {...regionHandlers(moduleId)}>
                           <span className={styles.moduleLabel}>{moduleLabel[moduleId]}</span>
+
                           {moduleId === 'title' && (
-                            <>
-                              <i className={styles.titleBar} />
-                              <i className={styles.titleSub} />
-                            </>
+                            <div className={styles.miniTitleBlock}>
+                              <span className={styles.miniTitleText}>安装与初始化</span>
+                              <span className={styles.miniTitleSub}>用命令行创建第一个站点</span>
+                            </div>
                           )}
+
                           {moduleId === 'body' && (
-                            <>
-                              <i className={styles.bodyLine} />
-                              <i className={styles.bodyLineShort} />
-                            </>
+                            <div className={styles.miniBodyBlock}>
+                              <p className={styles.miniBodyLine}>
+                                目录结构遵循预设约定，开箱即可本地预览。
+                              </p>
+                              <div className={styles.miniCallout}>
+                                <span>NOTE</span>
+                                <em>内容留在 Markdown 与 MDX 中。</em>
+                              </div>
+                            </div>
                           )}
+
                           {moduleId === 'code' && (
                             <div className={styles.codeMini}>
-                              <i className={styles.codeMiniLine} />
-                              <i className={styles.codeMiniLineSoft} />
+                              <span className={styles.codeMiniPrompt}>$</span>
+                              <code>npx create-docusaurus@latest my-site classic</code>
                             </div>
                           )}
+
                           {moduleId === 'toc' && (
-                            <>
-                              <i className={styles.tocLine} />
-                              <i className={styles.tocLine} />
-                              <i className={styles.tocLine} />
-                            </>
+                            <div className={styles.miniToc}>
+                              <span className={styles.miniTocOn}>快速开始</span>
+                              <span>目录结构</span>
+                              <span>本地预览</span>
+                            </div>
                           )}
+
                           {moduleId === 'pager' && (
                             <div className={styles.pagerRow}>
-                              <span className={styles.pagerChip}>上一篇</span>
-                              <span className={styles.pagerChip}>下一篇</span>
+                              <span className={styles.pagerChip}>← 介绍</span>
+                              <span className={styles.pagerChip}>配置站点 →</span>
                             </div>
                           )}
+
                           {isCurrent && <span className={styles.moduleBadge}>当前</span>}
                         </div>
                       );
@@ -606,13 +616,14 @@ export default function Compiler(): ReactNode {
               onClick={runBuild}
               disabled={running}>
               <span className={styles.runSheen} aria-hidden="true" />
-              {running ? 'COMPILING…' : isLive ? 'REBUILD' : 'RUN BUILD'}
+              {running ? '编译中…' : isLive ? '重新构建' : '运行构建'}
             </button>
             {isLive && !running && (
               <span className={styles.doneChip} role="status">
                 <i className={styles.doneDot} aria-hidden="true" />
-                <span>BUILD COMPLETE</span>
-                <em>6 / 6 MODULES</em>
+                <span>构建完成</span>
+                <span aria-hidden="true">·</span>
+                <em>6 / 6 模块</em>
               </span>
             )}
             <p className={styles.note}>{stage.note}</p>
@@ -622,7 +633,7 @@ export default function Compiler(): ReactNode {
             <span className={styles.srOnly}>
               当前阶段 {stageIndex + 1} / {stages.length} · {stage.label}
             </span>
-            <span aria-hidden="true">6 MODULES · 3 STAGES · STATIC OUTPUT</span>
+            <span aria-hidden="true">6 MODULES · 3 STAGES · STATIC HTML OUTPUT</span>
           </p>
         </div>
       </div>

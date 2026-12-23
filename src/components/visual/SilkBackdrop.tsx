@@ -81,22 +81,22 @@ void main() {
   float sheen = pow(max(0.0, 1.0 - abs(band)), 9.0);
   float shade = 0.55 + 0.45 * sin(phase + 1.2);
 
-  vec3 base = vec3(0.016, 0.019, 0.052);
-  vec3 ember = vec3(1.0, 0.36, 0.17);
-  vec3 apricot = vec3(1.0, 0.70, 0.49);
-  vec3 iris = vec3(0.58, 0.52, 1.0);
+  vec3 base = vec3(0.014, 0.018, 0.036);
+  vec3 ember = vec3(1.0, 0.38, 0.18);
+  vec3 apricot = vec3(1.0, 0.74, 0.52);
+  vec3 steel = vec3(0.44, 0.60, 0.80);
   vec3 ivory = vec3(1.0, 0.95, 0.89);
 
   float k = fract(path * 0.34 + 0.06 * sin(p.x * 1.5 + 0.3 * t) + S * 0.21 + 0.15);
   vec3 c1 = mix(ember, apricot, smoothstep(0.04, 0.42, k));
-  c1 = mix(c1, iris, smoothstep(0.48, 0.96, k) * 0.92);
+  c1 = mix(c1, steel, smoothstep(0.50, 0.96, k) * 0.88);
 
-  vec3 col = base + c1 * ribbon * (0.34 + 0.68 * shade);
-  col += mix(apricot, ivory, 0.48) * sheen * 0.78;
+  vec3 col = base + c1 * ribbon * (0.34 + 0.66 * shade);
+  col += mix(apricot, ivory, 0.50) * sheen * 0.76;
 
   float line2 = pow(max(0.0, 1.0 - abs(sin(phase * 0.5 + 0.8))), 27.0);
-  col += iris * line2 * ribbon * 0.25;
-  col += iris * 0.08 * ribbon * (1.0 - body);
+  col += steel * line2 * ribbon * 0.24;
+  col += steel * 0.07 * ribbon * (1.0 - body);
 
   float maskHero = smoothstep(-1.15, 0.22, u.x) * smoothstep(1.7, 0.32, length(u * vec2(0.5, 0.9)));
   float maskCta = smoothstep(-0.2, 1.0, 1.0 - length(u * vec2(0.67, 0.9)));
@@ -213,11 +213,15 @@ export default function SilkBackdrop({
       gl.uniform2f(uRes, canvas.width, canvas.height);
     };
 
+    let markedReady = false;
     const draw = () => {
       gl.uniform1f(uTime, activeTime * 0.75);
       gl.uniform2f(uPointer, pointerX, pointerY);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      if (!ready) setReady(true);
+      if (!markedReady) {
+        markedReady = true;
+        setReady(true);
+      }
     };
 
     const tick = (now: number) => {
@@ -293,7 +297,10 @@ export default function SilkBackdrop({
       setReady(false);
     };
     const onContextRestored = () => {
-      window.location.reload();
+      // Keep the graceful CSS fallback visible rather than wiping user scroll/state via reload.
+      markedReady = false;
+      canvas.dataset.failed = 'true';
+      setReady(false);
     };
     canvas.addEventListener('webglcontextlost', onContextLost);
     canvas.addEventListener('webglcontextrestored', onContextRestored);

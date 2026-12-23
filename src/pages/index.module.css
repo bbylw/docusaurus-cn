@@ -1,9 +1,11 @@
 .page {
   position: relative;
-  background: #060712;
-  color: var(--text);
+  background: #060810;
+  color: #f4efe7;
   min-height: 100vh;
   overflow-x: clip;
+  --landing-max: 1320px;
+  --landing-gutter: clamp(1.25rem, 5vw, 4.5rem);
   --cx: 50vw;
   --cy: 50vh;
   --cursor-on: 0;
@@ -18,8 +20,8 @@
   transition: opacity 0.5s ease;
   background: radial-gradient(
     420px circle at var(--cx) var(--cy),
-    rgba(255, 140, 96, 0.095),
-    rgba(155, 140, 255, 0.055) 38%,
+    rgba(255, 134, 86, 0.085),
+    rgba(143, 170, 208, 0.045) 40%,
     transparent 70%
   );
   mix-blend-mode: screen;
@@ -27,8 +29,10 @@
 
 .band {
   position: relative;
-  background: #f2f1f5;
-  color: #0b0b14;
+  background: #f4f2ec;
+  color: #11131c;
+  border-top: 1px solid rgba(255, 178, 125, 0.18);
+  border-bottom: 1px solid rgba(255, 178, 125, 0.18);
 }
 
 .page section[id],
@@ -37,7 +41,7 @@
 }
 
 .page :focus-visible {
-  outline: 2px solid var(--focus-ring);
+  outline: 2px solid #ffb27d;
   outline-offset: 3px;
 }
 

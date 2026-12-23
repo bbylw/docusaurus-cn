@@ -1,4 +1,4 @@
-import {useEffect, useRef, type CSSProperties, type ReactNode} from 'react';
+import {useEffect, useRef, type CSSProperties, type PointerEvent, type ReactNode} from 'react';
 import Reveal from './Reveal';
 import styles from './Manifesto.module.css';
 
@@ -13,25 +13,39 @@ const LINES = [
 const PRINCIPLES = [
   {
     no: '01',
+    tag: 'CONTENT',
     title: '内容从容',
     body: 'Markdown 只负责表达。文字保持轻盈，作者才能专注于真正重要的事。',
   },
   {
     no: '02',
+    tag: 'STRUCTURE',
     title: '结构清晰',
     body: '侧边栏、路由与版本化各司其职，让庞大的知识体系依然井然有序。',
   },
   {
     no: '03',
+    tag: 'INTERFACE',
     title: '界面自由',
     body: 'React 组件与 design tokens 打开想象，每个站点都可以拥有自己的性格。',
   },
   {
     no: '04',
+    tag: 'DELIVERY',
     title: '交付迅速',
     body: '静态 HTML、本地搜索与国际化一起就绪，编译完成的那一刻即可登场。',
   },
 ];
+
+function setCardGlow(event: PointerEvent<HTMLElement>) {
+  if (event.pointerType !== 'mouse') return;
+  const el = event.currentTarget;
+  const rect = el.getBoundingClientRect();
+  const gx = ((event.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+  const gy = ((event.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+  el.style.setProperty('--gx', `${gx.toFixed(1)}%`);
+  el.style.setProperty('--gy', `${gy.toFixed(1)}%`);
+}
 
 export default function Manifesto(): ReactNode {
   const sectionRef = useRef<HTMLElement>(null);
@@ -50,8 +64,8 @@ export default function Manifesto(): ReactNode {
       raf = 0;
       const rect = el.getBoundingClientRect();
       const viewport = window.innerHeight;
-      const start = viewport * 0.82;
-      const end = viewport * 0.14;
+      const start = viewport * 0.9;
+      const end = viewport * 0.24;
       const raw = (start - rect.top) / Math.max(1, start - end);
       const progress = Math.max(0, Math.min(1, raw));
       el.style.setProperty('--p', progress.toFixed(4));
@@ -71,16 +85,22 @@ export default function Manifesto(): ReactNode {
   }, []);
 
   return (
-    <section ref={sectionRef} id="manifesto" className={styles.section} aria-labelledby="manifesto-title">
+    <section
+      ref={sectionRef}
+      id="manifesto"
+      className={styles.section}
+      aria-labelledby="manifesto-title">
       <div className={styles.glowWarm} aria-hidden="true" />
-      <div className={styles.glowViolet} aria-hidden="true" />
+      <div className={styles.glowSlate} aria-hidden="true" />
       <div className={styles.ring} aria-hidden="true" />
 
       <div className={styles.inner}>
         <div className={styles.topline}>
-          <span className={styles.eyebrow}>
-            <span className={styles.eyebrowDot} aria-hidden="true" />
-            A quiet obsession
+          <span className={styles.indexBar}>
+            <span className={styles.indexHair} aria-hidden="true" />
+            <span className={styles.indexCode}>02 / 宣言</span>
+            <span className={styles.indexSep} aria-hidden="true">·</span>
+            <span className={styles.indexSub}>A QUIET OBSESSION</span>
           </span>
           <span className={styles.asideItalic} aria-hidden="true">
             Docs should make you pause.
@@ -111,9 +131,12 @@ export default function Manifesto(): ReactNode {
         <div className={styles.principles}>
           {PRINCIPLES.map((item, index) => (
             <Reveal key={item.no} delay={index * 70}>
-              <article className={styles.principle}>
-                <span className={styles.principleGlow} aria-hidden="true" />
-                <span className={styles.principleNo}>{item.no}</span>
+              <article className={styles.principle} onPointerMove={setCardGlow}>
+                <span className={styles.principleSheen} aria-hidden="true" />
+                <div className={styles.principleMeta}>
+                  <span className={styles.principleNo}>{item.no}</span>
+                  <span className={styles.principleTag}>{item.tag}</span>
+                </div>
                 <h3 className={styles.principleTitle}>{item.title}</h3>
                 <p className={styles.principleBody}>{item.body}</p>
               </article>
