@@ -1,2 +1,4 @@
 allowBuilds:
   core-js: false
+overrides:
+  "@docusaurus/theme-mermaid>@mermaid-js/layout-elk:peer": "^0.1.9 || 13.0.0"

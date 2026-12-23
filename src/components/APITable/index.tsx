@@ -101,8 +101,8 @@ export default function APITable({children, name}: Props): ReactNode {
     highlightedRow.current?.focus();
   }, [highlightedRow]);
   const rows = React.Children.map(
-    tbody.props.children,
-    (row: ReactElement<ComponentProps<'tr'>>) => (
+    tbody.props.children as ReactElement<ComponentProps<'tr'>>[],
+    (row) => (
       <APITableRow name={name} ref={highlightedRow}>
         {row}
       </APITableRow>
