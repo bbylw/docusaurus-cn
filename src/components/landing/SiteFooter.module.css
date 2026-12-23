@@ -67,26 +67,12 @@
   box-shadow: 0 0 24px rgba(255, 107, 61, 0.22);
 }
 
-.brandIdentity {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.52rem;
-}
-
 .brandName {
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 1.15rem;
   letter-spacing: 0.01em;
   color: #f4efe7;
-}
-
-.brandTag {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: #ffb27d;
 }
 
 .brandLine {

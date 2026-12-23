@@ -305,12 +305,37 @@
 .cardLinkLight,
 .cardLinkTeal,
 .cardLinkPrint {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  padding-bottom: 0.14rem;
   font-size: 0.84rem;
   font-weight: 600;
-  transition: gap 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
+  transition: color 180ms ease;
+}
+
+.cardLinkDark::after,
+.cardLinkLight::after,
+.cardLinkTeal::after,
+.cardLinkPrint::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.65;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cardLinkDark:hover::after,
+.cardLinkLight:hover::after,
+.cardLinkTeal:hover::after,
+.cardLinkPrint:hover::after {
+  transform: scaleX(1);
 }
 
 .cardLinkDark {
@@ -319,7 +344,6 @@
 
 .cardLinkDark:hover {
   color: #ffd4b0;
-  gap: 0.58rem;
 }
 
 .cardLinkLight {
@@ -328,7 +352,6 @@
 
 .cardLinkLight:hover {
   color: #9e320e;
-  gap: 0.58rem;
 }
 
 .cardLinkTeal {
@@ -337,7 +360,6 @@
 
 .cardLinkTeal:hover {
   color: #0e3d34;
-  gap: 0.58rem;
 }
 
 .cardLinkPrint {
@@ -346,7 +368,6 @@
 
 .cardLinkPrint:hover {
   color: #000000;
-  gap: 0.58rem;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1233,7 +1254,11 @@
 @media (prefers-reduced-motion: reduce) {
   .card,
   .sheen,
-  .bpLayer {
+  .bpLayer,
+  .cardLinkDark::after,
+  .cardLinkLight::after,
+  .cardLinkTeal::after,
+  .cardLinkPrint::after {
     transition: none !important;
   }
 

@@ -131,7 +131,7 @@ const config: Config = {
       {
         name: 'description',
         content:
-          'Docusaurus 官方简体中文文档：用 Markdown 与 React 构建快速、清晰、可长期维护的文档网站。',
+          'Docusaurus：用 Markdown 与 React 构建快速、清晰、可长期维护的文档网站。',
       },
       {property: 'og:type', content: 'website'},
       {name: 'theme-color', content: '#060712'},

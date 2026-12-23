@@ -39,7 +39,6 @@ function ChapterShell({
           <p className={styles.chapterBody}>{body}</p>
           <Link to={to} className={styles.cta}>
             <span>阅读本章</span>
-            <span className={styles.ctaArrow} aria-hidden="true">→</span>
           </Link>
         </div>
         <Link to={to} className={styles.stretched} aria-labelledby={titleId} tabIndex={-1} />

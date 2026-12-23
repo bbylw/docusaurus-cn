@@ -45,7 +45,6 @@ export default function ClosingCta(): ReactNode {
               rel="noreferrer"
               className={styles.github}>
               <span>GitHub</span>
-              <span className={styles.githubArrow} aria-hidden="true">↗</span>
             </a>
           </div>
 

@@ -79,7 +79,7 @@ export default function Home(): ReactNode {
       noFooter
       wrapperClassName="lumen-landing-layout"
       title="Docusaurus 3.10.2 · 把文档写成杰作"
-      description="Docusaurus 3.10.2 简体中文文档：把 Markdown 的从容、React 的自由与静态站点的速度，编进同一个节奏。">
+      description="Docusaurus 3.10.2：把 Markdown 的从容、React 的自由与静态站点的速度，编进同一个节奏。">
       <main className={styles.page}>
         <SectionProgress />
         <div ref={glowRef} className={styles.cursorGlow} aria-hidden="true" />

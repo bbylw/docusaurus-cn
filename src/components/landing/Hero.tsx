@@ -253,8 +253,6 @@ export default function Hero(): ReactNode {
           <Link to="/docs" className={styles.indexBar}>
             <span className={styles.indexHair} aria-hidden="true" />
             <span className={styles.indexCode}>01 / EDITION 3.10.2</span>
-            <span className={styles.indexSep} aria-hidden="true">·</span>
-            <span className={styles.indexNote}>简体中文文档</span>
           </Link>
 
           <div className={styles.titleWrap}>
@@ -294,7 +292,6 @@ export default function Hero(): ReactNode {
               rel="noreferrer"
               className={styles.github}>
               <span>GitHub</span>
-              <span className={styles.githubArrow} aria-hidden="true">↗</span>
             </a>
           </div>
 

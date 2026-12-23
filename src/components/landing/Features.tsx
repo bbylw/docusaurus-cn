@@ -315,7 +315,7 @@ export default function Features(): ReactNode {
               </div>
               <div className={styles.cardFootDark}>
                 <Link to="/docs/versioning" className={styles.cardLinkDark}>
-                  版本化文档 <span aria-hidden="true">→</span>
+                  版本化文档
                 </Link>
               </div>
             </CardShell>
@@ -364,7 +364,7 @@ export default function Features(): ReactNode {
               </div>
               <div className={styles.cardFootLight}>
                 <Link to="/docs/markdown-features" className={styles.cardLinkLight}>
-                  Markdown 特性 <span aria-hidden="true">→</span>
+                  Markdown 特性
                 </Link>
               </div>
             </CardShell>
@@ -400,7 +400,7 @@ export default function Features(): ReactNode {
               </div>
               <div className={styles.cardFootPrint}>
                 <Link to="/docs/using-plugins" className={styles.cardLinkPrint}>
-                  插件与主题 <span aria-hidden="true">→</span>
+                  插件与主题
                 </Link>
               </div>
             </CardShell>
@@ -446,7 +446,7 @@ export default function Features(): ReactNode {
               </div>
               <div className={styles.cardFootLight}>
                 <Link to="/docs/search" className={styles.cardLinkTeal}>
-                  搜索与国际化 <span aria-hidden="true">→</span>
+                  搜索与国际化
                 </Link>
               </div>
             </CardShell>
@@ -493,7 +493,7 @@ export default function Features(): ReactNode {
               </div>
               <div className={styles.cardFootLight}>
                 <Link to="/docs/styling-layout" className={styles.cardLinkLight}>
-                  样式与布局 <span aria-hidden="true">→</span>
+                  样式与布局
                 </Link>
               </div>
             </CardShell>
@@ -539,7 +539,7 @@ export default function Features(): ReactNode {
                   <li>任意静态托管</li>
                 </ul>
                 <Link to="/docs/deployment" className={styles.cardLinkDark}>
-                  部署指南 <span aria-hidden="true">→</span>
+                  部署指南
                 </Link>
               </div>
             </CardShell>

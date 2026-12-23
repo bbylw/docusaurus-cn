@@ -101,10 +101,7 @@ export default function SiteFooter(): ReactNode {
                 />
                 <circle cx="38" cy="25" r="3.4" fill="#FFF4E8" />
               </svg>
-              <span className={styles.brandIdentity}>
-                <span className={styles.brandName}>Docusaurus</span>
-                <span className={styles.brandTag}>CN DOCS</span>
-              </span>
+              <span className={styles.brandName}>Docusaurus</span>
             </Link>
             <p className={styles.brandLine}>把文档，写成杰作。</p>
             <p className={styles.brandSub}>Docs in light. Built on Docusaurus.</p>
@@ -128,8 +125,6 @@ export default function SiteFooter(): ReactNode {
           <span>© {new Date().getFullYear()} Docusaurus Contributors</span>
           <span className={styles.bottomDot} aria-hidden="true" />
           <span>MIT License</span>
-          <span className={styles.bottomDot} aria-hidden="true" />
-          <span>简体中文文档</span>
         </div>
       </div>
 
